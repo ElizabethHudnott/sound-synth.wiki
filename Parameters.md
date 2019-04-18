@@ -51,3 +51,15 @@ This parameter describes the sustain level, as a percentage.
 ## Synth.Param.RELEASE
 This parameter describes the release time in milliseconds.
 
+## Synth.Param.DURATION
+This parameter describes the amount of time in milliseconds between the onset of a note and the beginning of its release phase when using the `Synth.Gate.TRIGGER` or `Synth.Gate.RETRIGGER` settings.
+
+# Frequency
+## Synth.Param.FREQUENCY
+This parameter controls the frequency of the oscillator, in hertz.
+
+## Synth.Param.NOTE
+This parameter also controls the frequency of the oscillator but this time expressed using [MIDI note numbers](http://www.inspiredacoustics.com/en/MIDI_note_numbers_and_center_frequencies).
+
+## Synth.Param.DETUNE
+This parameter can be used to detune the oscillator by an amount expressed in cents (100ths of a semitone).
