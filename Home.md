@@ -6,7 +6,10 @@ Sources of inspiration:
 * The original Sound Blaster card
 * ProTracker on the Amiga
 
-This project isn't an attempt to directly emulate any of those but it does contain aspects inspired by each of them.
+This project isn't an attempt to directly emulate any of these but it does contain aspects inspired by each of them.
+
+# Requirements
+The synthesizer uses Audio Worklets and `cancelAndHoldAtTime`, both of which are features currently only found in recent versions of Chrome browser (as of April 2019) although there is polyfill available for other browsers [[1](/GoogleChromeLabs/audioworklet-polyfill), [2](/the-monochord/cancelandholdattime-polyfill)].
 
 # Getting Started
 
