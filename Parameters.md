@@ -5,7 +5,7 @@ This parameter either allows sound to play or stops it from playing.
 Value | Meaning
 -|-
 `Synth.Gate.OPEN` | Plays sound continuously.
-`Synth.Gate.CLOSED` | Fades to silence at the rate specified by the `Synth.Param.RELEASE` parameter.
+`Synth.Gate.CLOSED` | Fades to silence over the course of the amount of time specified by the `Synth.Param.RELEASE` parameter.
 `Synth.Gate.TRIGGER` | Plays sound for the amount of time specified by the `Synth.Param.DURATION` parameter and then fades to silence.
 `Synth.Gate.RETRIGGER` | Similar to `Synth.Gate.TRIGGER` but silences any previously playing sound first.
 `Synth.Gate.CUT` | Immediately stops sound from playing, ignoring `Synth.Param.RELEASE`.
