@@ -16,13 +16,14 @@ The synthesizer uses Audio Worklets and `cancelAndHoldAtTime`, both of which are
 1) Create an empty sound system.
 
 ````javascript
-system = new Synth.System(audioContext);
+let audioContext = new AudioContext();
+let system = new Synth.System(audioContext);
 ````
 
 2) Add one or more sound channels.
 
 ````javascript
-channel1 = new Synth.SubtractiveSynthChannel(system, true);
+let channel1 = new Synth.SubtractiveSynthChannel(system, true);
 ````
 
 The second parameter determines whether the channel pans left (`true`) or right (`false`) when stereo panning is enabled.  The idea is to create the same number of left side channels as right side channels, for example like the Amiga's 2+2 system. Panning isn't enabled on a newly created channel. It has to be activated by sending a parameter change instruction.
@@ -36,7 +37,7 @@ system.start();
 4) Schedule your first parameter change.
 
 ````javascript
-changes = new Map();
+let changes = new Map();
 changes.set(Synth.Param.Gate, new Change(Synth.ChangeType.SET, Synth.Gate.TRIGGER));
 channel1.setParameters(changes, 0);
 ````
