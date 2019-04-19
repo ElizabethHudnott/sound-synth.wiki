@@ -56,10 +56,35 @@ This parameter describes the amount of time in milliseconds between the onset of
 
 # Frequency
 ## Synth.Param.FREQUENCY
-This parameter controls the frequency of the oscillator, in hertz.
+This parameter controls the frequency of the oscillator, in Hertz.
 
 ## Synth.Param.NOTE
 This parameter also controls the frequency of the oscillator but this time expressed using [MIDI note numbers](http://www.inspiredacoustics.com/en/MIDI_note_numbers_and_center_frequencies).
 
 ## Synth.Param.DETUNE
 This parameter can be used to detune the oscillator by an amount expressed in cents (100ths of a semitone).
+
+# Vibrato
+Vibrato continuously varies the pitch up and and down around a central note. The central note is adjusted by setting one or more of the frequency parameters described above. Vibrato is an example of [modulation](https://en.wikipedia.org/wiki/Modulation), which is using one waveform to vary another.  It's also an application of a Low Frequency Oscillator (LFO) because the pitch only varies slowly.  The maximum frequency supported by the synthesizer for LFOs is 25Hz, so the fastest vibrato possible is 25 oscillations per second.
+
+## Synth.Param.VIBRATO_WAVEFORM
+The shape of the modulator waveform.
+
+## Synth.Param.VIBRATO_RATE
+The speed of the pitch oscillations, in Hertz.
+
+## Synth.Param.VIBRATO_EXTENT
+The difference between the highest frequency and the lowest frequency, in cents.
+
+# Amplitude
+## Synth.Param.VOLUME
+The channel's overall volume, expressed as a percentage.
+
+## Synth.Param.TREMOLO_WAVEFORM and Synth.Param.TREMOLO_RATE
+Tremolo is similar to vibrato except that it varies volume rather than frequency. These two parameters work in the same way as their vibrato equivalents.
+
+## Synth.Param.TREMOLO_AMOUNT
+The amount of tremolo effect to apply, ranging from 0, which is no variation in volume, to 100, which varies the volume up and down between complete silence and the maximum volume set by the `Synth.Param.VOLUME` parameter.
+
+## Other Parameters
+See also the Amplitude Envelope section, in particular the `Synth.Param.VELOCITY` parameter, which functions somewhat like a second volume control.
