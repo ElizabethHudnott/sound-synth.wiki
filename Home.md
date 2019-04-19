@@ -38,7 +38,7 @@ system.start();
 
 ````javascript
 let changes = new Map();
-changes.set(Synth.Param.Gate, new Change(Synth.ChangeType.SET, Synth.Gate.TRIGGER));
+changes.set(Synth.Param.Gate, new Synth.Change(Synth.ChangeType.SET, Synth.Gate.TRIGGER));
 channel1.setParameters(changes, 0);
 ````
 
