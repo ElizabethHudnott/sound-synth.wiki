@@ -29,7 +29,7 @@ The code for steps 2–4 should be placed inside your callback function to ensur
 let channel1 = new Synth.SubtractiveSynthChannel(system, true);
 ````
 
-The second parameter determines whether the channel pans left (`true`) or right (`false`) when stereo panning is enabled.  The idea is to create the same number of left side channels as right side channels, for example like the Amiga's 2+2 system. Panning isn't enabled on a newly created channel. It has to be activated by sending a parameter change instruction.
+The second parameter determines whether the channel pans left (`true`) or right (`false`) when stereo panning is enabled.  The idea is to create the same number of left channels as right side channels, for example like the Amiga's 2+2 system. Panning isn't enabled on a newly created channel. It has to be activated by sending a parameter change instruction.
 
 3) Start the system going.
 
