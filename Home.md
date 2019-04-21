@@ -45,3 +45,6 @@ channel1.setParameters(changes, 0);
 The second argument to the `setParameters` method determines when the parameter change occurs. It's measured by the number of steps since `system.start()` was called. Each step lasts 1/50th of a second. The timer can be reset to 0 by calling `system.begin()`.
 
 For more information see the [Parameters](Parameters) and [Change Types](Change-Types) pages.
+
+# Design Philosophy
+Some limitations—such as 1/50th second being the smallest unit of time available and the limited panning options (left, right or centre)—are intentional and have been put there to give the system a retro feel. The underlying Web Audio API which I use to build this project doesn't impose these restrictions.
