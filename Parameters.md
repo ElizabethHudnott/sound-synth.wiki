@@ -58,8 +58,8 @@ This parameter describes the amount of time in milliseconds between the onset of
 ## Synth.Param.FREQUENCY
 This parameter controls the frequency of the oscillator, in Hertz.
 
-## Synth.Param.NOTE
-This parameter also controls the frequency of the oscillator but this time expressed using [MIDI note numbers](http://www.inspiredacoustics.com/en/MIDI_note_numbers_and_center_frequencies).
+## Synth.Param.NOTES
+This parameter also controls the frequency of the oscillator but this time expressed as an array of [MIDI note numbers](http://www.inspiredacoustics.com/en/MIDI_note_numbers_and_center_frequencies). If the array contains more than one number then a broken chord is played. See the sequencing section for more information about playing chords.
 
 ## Synth.Param.DETUNE
 This parameter can be used to detune the oscillator by an amount expressed in cents (100ths of a semitone).
@@ -88,3 +88,7 @@ The amount of tremolo effect to apply, ranging from 0, which is no variation in 
 
 ## Other Parameters
 See also the Amplitude Envelope section, in particular the `Synth.Param.VELOCITY` parameter, which functions somewhat like a second volume control.
+
+# Spatial
+## Synth.Param.PANNED
+This parameter can only be set to 0 or 1. Zero produces mono sound (same output through all of the computer's speakers) and one produces stereo sound. When set to one the channel is panned as far possible either to the left side or to the right side, depending on which option was selected when the channel object's constructor was invoked.
