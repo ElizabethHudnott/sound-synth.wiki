@@ -4,7 +4,7 @@ An attempt at doing some sound synthesis and sequencing in the browser.
 Sources of inspiration:
 * Commodore 64 SID chip
 * The original Sound Blaster card
-* ProTracker on the Amiga
+* Tracker programs on the Amiga, particularly ProTracker
 
 This project isn't an attempt to directly emulate any of these but it does contain aspects inspired by each of them.
 
