@@ -45,7 +45,7 @@ changes.set(Synth.Param.Gate, new Synth.Change(Synth.ChangeType.SET, Synth.Gate.
 channel1.setParameters(changes, 0);
 ````
 
-The second argument to the `setParameters` method determines when the parameter change occurs. It's measured by the number of steps since `system.start()` was called. Each step lasts 1/50th of a second. The timer can be reset to 0 by calling `system.begin()`. When invoking `setParameters` the step number can be omitted, in which case the changes are applied at the next time step which falls after the present time.
+The second argument to the `setParameters` method determines when the parameter change occurs. It's measured by the number of steps since `system.start()` was called. Each step lasts 1/50th of a second. The timer can be reset to 0 by calling `system.begin()`. The step number can be omitted, in which case changes are applied at the next time step that falls after the present time.
 
 For more information see the [Parameters](Parameters) and [Change Types](Change-Types) pages.
 
