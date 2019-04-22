@@ -1,0 +1,2 @@
+# Synth.noteFrequencies
+The frequencies (in Hz) needed to generate particular notes (indexed by MIDI note number) can be read off from this array, in case you need to perform some raw calculations using frequency values. This array can even be modified, which might be useful if you wanted to use a quarter note scale, or for similar applications.
