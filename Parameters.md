@@ -90,10 +90,10 @@ The amount of tremolo effect to apply, ranging from 0, which is no variation in 
 See also the Amplitude Envelope section, in particular the `Synth.Param.VELOCITY` parameter, which functions somewhat like a second volume control.
 
 # Filter
-# Synth.Param.FILTERED_AMOUNT
+## Synth.Param.FILTERED_AMOUNT
 This parameter controls the proportion of the signal which passes through the filter. A value of 0 means the whole signal bypasses the filter and the filter is rendered ineffective. A value of 100 means all of the signal passes through the filter.
 
-# Synth.Param.FILTER_TYPE
+## Synth.Param.FILTER_TYPE
 This parameter controls what kind of operation the filter performs.  The filter's frequency is controlled by the `Synth.Param.FILTER_FREQUENCY` parameter.
 
 Value | Meaning
