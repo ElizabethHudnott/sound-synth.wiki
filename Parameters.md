@@ -70,7 +70,7 @@ This parameter controls the frequency of the oscillator, in Hertz.
 This parameter also controls the frequency of the oscillator but this time expressed as an array of [MIDI note numbers](http://www.inspiredacoustics.com/en/MIDI_note_numbers_and_center_frequencies). If the array contains more than one number then a broken chord is played. See the sequencing section for more information about playing chords.
 
 ## Synth.Param.DETUNE
-This parameter can be used to detune the oscillator by an amount expressed in cents (100ths of a semitone).
+This parameter can be used to detune the oscillator (or a sampled sound) by an amount expressed in cents (100ths of a semitone). It has no effect on the pulse width modulator or the noise generator.
 
 # Vibrato
 Vibrato continuously varies the pitch up and and down around a central note. The central note is adjusted by setting one or more of the frequency parameters described above. Vibrato is an example of [modulation](https://en.wikipedia.org/wiki/Modulation), which is using one waveform to vary another.  It's also an application of a Low Frequency Oscillator (LFO) because the pitch only varies slowly.  The maximum frequency supported by the synthesizer for LFOs is 25Hz, so the fastest vibrato possible is 25 oscillations per second.
