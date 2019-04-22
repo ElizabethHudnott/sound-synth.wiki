@@ -13,7 +13,7 @@ Value | Meaning
 When sampled sounds are used the meanings attached to these values are a bit different.  In this case the value of `Synth.Param.DURATION` is ignored and `Synth.Gate.TRIGGER` and `Synth.Gate.RETRIGGER` do not cause the envelope generator to schedule a release phase. The sampled sound stops either when playback reaches the end of sound sample (but not if looping is enabled!) or when a release phase is explicitly scheduled using `Synth.Gate.CLOSED`, or if the note is stopped using `Synth.Gate.CUT`.
 
 # Sound Generation
-Sound can be generated using an **oscillator**. The oscillator can also be used to regulate the speed of two other original sound sources, the **pulse width modulator (PWM)** and the **noise generator**. The final sound can be derived from any combination of these sources. Alternatively, sampled sounds (WAV, MP3, MP4...) can be used.
+Sound can be generated using an **oscillator**. The oscillator can also be used to regulate the speed of two other original sound sources, the **pulse width modulator (PWM)** and the **noise generator**. The final sound can be derived from any combination of these sources. Alternatively, **sound samples** (WAV, MP3, MP4...) can be used.
 
 ## Synth.Param.WAVEFORM
 This parameter determines the shape of the oscillating waveform. Valid values are `'sine'`, `'square'`, `'sawtooth'` or `'triangle'`. Several other parameters utilise the same selection of wave shapes.
@@ -32,7 +32,7 @@ See also the sections on mixing, frequency and vibrato.
 
 # Mixing
 ## Synth.Param.SOURCE
-This parameter determines which sound sources contribute to the final sound. Possible values include `Synth.Source.OSCILLATOR`, `Synth.Source.PULSE`, `Synth.Source.NOISE` or any combination of these values added together.  Another possible value is `Synth.Source.SAMPLE` to play sampled sounds, but this shouldn't be combined with other options.
+This parameter determines which sound sources contribute to the final sound. Possible values include `Synth.Source.OSCILLATOR`, `Synth.Source.PULSE`, `Synth.Source.NOISE` or any combination of these values added together.  Another possible value is `Synth.Source.SAMPLE` to play sampled sounds but this shouldn't be combined with other options.
 
 ## Synth.Param.MIX
 This parameter determines the proportions used to mix the sound sources together. Its value should be an array of between one and three values. If the sum of the values exceeds 100 then the values will be scaled down to derive the percentages actually used. If a source has been silenced using the `Synth.Param.SOURCE` parameter then its value in the mixing array is irrelevant.
@@ -60,7 +60,7 @@ This parameter describes the sustain level, as a percentage.
 This parameter describes the release time in milliseconds.
 
 ## Synth.Param.DURATION
-This parameter describes the amount of time in milliseconds between the onset of a note and the beginning of its release phase when using the `Synth.Gate.TRIGGER` or `Synth.Gate.RETRIGGER` settings.
+This parameter describes the amount of time in milliseconds between the onset of a note and the beginning of its release phase when using the `Synth.Gate.TRIGGER` or `Synth.Gate.RETRIGGER` settings. This parameter is ignored when using sampled sounds.
 
 # Frequency
 ## Synth.Param.FREQUENCY
