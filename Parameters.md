@@ -8,10 +8,10 @@ Value | Meaning
 `Synth.Gate.CLOSED` | Fades to silence over the course of the amount of time specified by the `Synth.Param.RELEASE` parameter.
 `Synth.Gate.TRIGGER` | Plays sound for an amount of time specified by the `Synth.Param.DURATION` parameter and then fades to silence.
 `Synth.Gate.RETRIGGER` | Similar to `Synth.Gate.TRIGGER` but silences any previously playing sound first.
-`Synth.Gate.CUT` | Immediately stops sound playing, ignoring `Synth.Param.RELEASE`.
+`Synth.Gate.CUT` | Immediately stops sound from playing, ignoring `Synth.Param.RELEASE`.
 
 # Sound Generation
-Sound is generated using an oscillator. The oscillator can also be used to regulate the speed of two other original sound sources, the **pulse width modulator (PWM)** and the **noise generator**. The final sound can be derived from any combination of these sources.
+Sound is generated using an **oscillator**. The oscillator can also be used to regulate the speed of two other original sound sources, the **pulse width modulator (PWM)** and the **noise generator**. The final sound can be derived from any combination of these sources.
 
 ## Synth.Param.WAVEFORM
 This parameter determines the shape of the oscillating waveform. Valid values are `'sine'`, `'square'`, `'sawtooth'` or `'triangle'`. Several other parameters utilise the same selection of wave shapes.
@@ -88,6 +88,24 @@ The amount of tremolo effect to apply, ranging from 0, which is no variation in 
 
 ## Other Parameters
 See also the Amplitude Envelope section, in particular the `Synth.Param.VELOCITY` parameter, which functions somewhat like a second volume control.
+
+# Filter
+# Synth.Param.FILTERED_AMOUNT
+This parameter controls the proportion of the signal which passes through the filter. A value of 0 means the whole signal bypasses the filter and the filter is rendered ineffective. A value of 100 means all of the signal passes through the filter.
+
+# Synth.Param.FILTER_TYPE
+This parameter controls what kind of operation the filter performs.  The filter's frequency is controlled by the `Synth.Param.FILTER_FREQUENCY` parameter.
+
+Value | Meaning
+-|-
+`'lowpass'` |
+`'highpass'` |
+`'bandpass'` | 
+`'notch'` |
+`'allpass'` |
+`'lowshelf'` |
+`'highshelf'` |
+`'peaking'` |
 
 # Spatial
 ## Synth.Param.PANNED
