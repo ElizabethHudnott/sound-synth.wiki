@@ -1,0 +1,54 @@
+# Methods and Properties of Synth.System Objects
+## Adding Samples to the Sample Bank
+### Loading a Sample from a URL
+````javascript
+system.loadSample(0, url, callback);
+````
+
+This loads the sample stored at the specified URL into the first position in the sample bank (assuming your `Synth.System` object is called `system`). Specifying a callback function to call when the loading process has completed is mandatory. The callback is called with three arguments.
+
+Argument | Value
+-|-
+1st argument | The requested URL.
+2nd argument | `true` if the sample was loaded successfully, or `false` if an error occurred.
+3rd argument | An error message, if an error occurred.
+
+### Using an Existing AudioBuffer
+````javascript
+system.setSample(number, buffer);
+````
+Audio buffers are created using [`createBuffer()`](https://developer.mozilla.org/en-US/docs/Web/API/BaseAudioContext/createBuffer) or [`decodeAudioData()`](https://developer.mozilla.org/en-US/docs/Web/API/BaseAudioContext/decodeAudioData).
+
+## Removing Samples from the Sample Bank
+````javascript
+system.removeSample(sampleNumber);
+````
+
+## Setting the Sampled Note
+In order to reproduce the correct pitch for each note the system needs to know which note was being played on the sampled instrument when the sample was recorded. This can be set at any time after the `loadSample()` method was invoked (even before the callback executes).
+
+````javascript
+system.sampledNote[sampleNumber] = midiNoteNumber;
+````
+## Making a Sample Loop
+Again, these values can be set anytime after `loadSample()` has been called.
+
+### Turn Looping On or Off
+````javascript
+system.loopSample[sampleNumber] = true;
+````
+
+### Changing the Beginning or End of the Looped Portion
+````javascript
+system.sampleLoopStart[sampleNumber] = timeInSeconds;
+system.sampleLoopEnd[sampleNumber] = time2InSeconds;
+````
+
+# Parameters of a Sound Channel
+Parameter | Function
+-|-
+`Synth.Param.SOURCE` | Set to `Synth.Source.SAMPLE` to use a sample.
+`Synth.Param.SAMPLE` | To select which sample to use by referring to its sample number.
+`Synth.Param.SAMPLE_OFFSET` | To have sample playback start from a position other than the beginning of the sample.
+`Synth.Param.GATE` | Set to `Synth.Gate.TRIGGER` or `Synth.Gate.RETRIGGER` to start a sample playing, `Synth.Gate.CLOSED` to fade out, or `Synth.Gate.CUT` to stop playback.
+`Synth.Param.ATTACK`, `Synth.Param.DECAY`, `Synth.Param.SUSTAIN` | Often you will want to set the attack and decay times to 0 and the sustain level to 100, as the sampled sound itself will usually already contain volume fluctuations corresponding to the attack and decay periods.
