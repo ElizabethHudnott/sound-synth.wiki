@@ -7,10 +7,9 @@ Value | Meaning
 `Synth.Gate.OPEN` | Plays sound continuously.
 `Synth.Gate.CLOSED` | Fades to silence over the course of the amount of time specified by the `Synth.Param.RELEASE` parameter.
 `Synth.Gate.TRIGGER` | Plays sound for an amount of time specified by the `Synth.Param.DURATION` parameter and then fades to silence.
-`Synth.Gate.RETRIGGER` | Similar to `Synth.Gate.TRIGGER` but silences any previously playing sound first.
 `Synth.Gate.CUT` | Immediately stops sound from playing, ignoring `Synth.Param.RELEASE`.
 
-When sampled sounds are used the meanings attached to these values are a bit different.  In this case the value of `Synth.Param.DURATION` is ignored and `Synth.Gate.TRIGGER` and `Synth.Gate.RETRIGGER` do not cause the envelope generator to schedule a release phase. The sampled sound stops either when playback reaches the end of sound sample (but not if looping is enabled!) or when a release phase is explicitly scheduled using `Synth.Gate.CLOSED`, or if the note is stopped using `Synth.Gate.CUT`.
+When sampled sounds are used the meanings attached to these values are a bit different.  In this case the value of `Synth.Param.DURATION` is ignored and `Synth.Gate.TRIGGER` does not cause the envelope generator to schedule a release phase. The sampled sound stops either when playback reaches the end of sound sample (but not if looping is enabled!) or when a release phase is explicitly scheduled using `Synth.Gate.CLOSED`, or if the note is stopped using `Synth.Gate.CUT`.
 
 # Sound Generation
 Sound is synthesized mathematically using an oscillator. The oscillator can also regulate the speed of other devices such as the noise generator. Alternatively, a recorded sound can be recreated from a sound sample (WAV, MP3, MP4...).
@@ -36,11 +35,17 @@ This parameter sets the position (in seconds) to begin playing a sample from. If
 Varying the pitch is discussed in a separate section about sound frequency.
 
 # Amplitude Envelope
+## Synth.Param.DELAY
+This parameter gives the delay time in milliseconds. Any sound previously playing will fade out during this period.
+
 ## Synth.Param.VELOCITY
 This parameter describes the velocity with which the present note was created as a percentage of the loudest possible sound. The whole ADSR envelope is scaled by this amount.
 
 ## Synth.Param.ATTACK
 This parameter describes the instrument's attack time in milliseconds.
+
+## Synth.Param.HOLD
+This parameter provides the hold time in milliseconds.
 
 ## Synth.Param.DECAY
 This parameter describes the instrument's decay time in milliseconds.
@@ -52,7 +57,7 @@ This parameter describes the sustain level, as a percentage.
 This parameter describes the release time in milliseconds.
 
 ## Synth.Param.DURATION
-This parameter describes the amount of time in milliseconds between the onset of a note and the beginning of its release phase when using the `Synth.Gate.TRIGGER` or `Synth.Gate.RETRIGGER` settings. This parameter is ignored when using sampled sounds.
+This parameter describes the amount of time in milliseconds between the onset of a note and the beginning of its release phase when using the `Synth.Gate.TRIGGER` setting. This parameter is ignored when using sampled sounds.
 
 # Frequency
 ## Synth.Param.FREQUENCY
