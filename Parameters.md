@@ -15,7 +15,7 @@ When sampled sounds are used the meanings attached to these values are a bit dif
 Sound is synthesized mathematically using an oscillator. The oscillator can also regulate the speed of other devices such as the noise generator. Alternatively, a recorded sound can be recreated from a sound sample (WAV, MP3, MP4...).
 
 ## Synth.Param.WAVEFORM
-This parameter determines the shape of the oscillating waveform. Valid values are `Synth.Waveform.PULSE`, `Synth.Waveform.SAWTOOTH`,  `Synth.Waveform.TRIANGLE` and `Synth.Waveform.NOISE`. The speed of the white noise is proportional to the frequency of the oscillator although the noise waveform itself does not oscillate.
+This parameter determines the shape of the oscillating waveform. Valid values are `Synth.Waveform.PULSE`, `Synth.Waveform.SAWTOOTH`,  `Synth.Waveform.TRIANGLE`, `Synth.Waveform.NOISE` and `Synth.Waveform.POP`. The speed of the white noise is proportional to the frequency of the oscillator although the noise waveform itself does not oscillate and neither does the pop.
 
 A combination of values can be added together (e.g. `Synth.Waveform.TRIANGLE + Synth.Waveform.SAWTOOTH`), in which case the binary bits of the individual waveforms are ANDed together.
 
