@@ -20,7 +20,7 @@ This parameter determines the shape of the oscillating waveform. Valid values ar
 A combination of values can be added together (e.g. `Synth.Waveform.TRIANGLE + Synth.Waveform.SAWTOOTH`), in which case the binary bits of the individual waveforms are ANDed together.
 
 ## Synth.Param.SOURCE
-This parameter switches between using the oscillator generate the sound versus using sampled sounds. Valid values are `Synth.Source.OSCILLATOR` or `Synth.Source.SAMPLE`.
+This parameter switches between using the oscillator generate the sound versus using sampled sounds. Normal values are `Synth.Source.OSCILLATOR` or `Synth.Source.SAMPLE`, although any value between 0 and 100 is technically possible.
 
 ## Synth.Param.PULSE_WIDTH
 This parameter determines the widths of the peaks relative to the troughs when the pulse waveform is selected. Its value is a percentage and it specifies the percentage of time for which the oscillator outputs peaks.
@@ -113,8 +113,8 @@ Value | Meaning
 `'peaking'` |
 
 # Spatial
-## Synth.Param.PANNED
-This parameter can only be set to 0 or 1. Zero produces mono sound (same output through all of the computer's speakers) and one produces stereo sound. When set to one the channel is panned as far possible either to the left side or to the right side, depending on which option was selected when the channel object's constructor was invoked.
+## Synth.Param.PAN
+This parameter positions the instrument spatially, ranging from -100 (hard left) to 0 (central) to +100 (hard right).
 
 # Inter-Channel Effects
 To use these effects first requires connecting one channel to another.
