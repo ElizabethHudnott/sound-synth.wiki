@@ -26,10 +26,8 @@ The code for steps 2–4 should be placed inside your callback function to ensur
 2) Add one or more sound channels.
 
 ````javascript
-let channel1 = new Synth.SubtractiveSynthChannel(system, true);
+let channel1 = new Synth.SubtractiveSynthChannel(system);
 ````
-
-The second parameter determines whether the channel pans left (`true`) or right (`false`) when stereo panning is enabled.  The idea is to create the same number of left channels as right side channels, for example like the Amiga's 2+2 system. Panning isn't enabled on a newly created channel. It has to be activated by sending a parameter change instruction.
 
 3) Start the system going.
 
@@ -45,7 +43,7 @@ changes.set(Synth.Param.Gate, new Synth.Change(Synth.ChangeType.SET, Synth.Gate.
 channel1.setParameters(changes, 0);
 ````
 
-The second argument to the `setParameters` method determines when the parameter change occurs. It's measured by the number of steps since `system.start()` was called. Each step lasts 1/50th of a second. The timer can be reset to 0 by calling `system.begin()`. The step number can be omitted, in which case changes are applied at the next time step that falls after the present time.
+The second argument to the `setParameters` method determines when the parameter change occurs. It's measured by the number of steps since `system.start()` was called. Each step lasts 1/50th of a second. The timer can be reset to 0 by calling `system.begin()`. The step number can be omitted, in which case the changes are applied at the next time step which falls after the present time.
 
 For more information see the [Parameters](Parameters) and [Change Types](Change-Types) pages.
 
@@ -56,4 +54,4 @@ gate = channel1.parameters[Synth.Param.GATE];
 ````
 
 # Design Philosophy
-Some limitations—such as 1/50th second being the smallest unit of time available and the limited panning options (left, right or centre)—are intentional and have been put there to give the system a retro feel. The underlying Web Audio API which I use to build this project doesn't impose these restrictions.
+Some limitations (such as 1/50th second being the smallest unit of time available) are intentional and have been put there to give the system a retro feel. The underlying Web Audio API which I use to build this project doesn't have these restrictions.
