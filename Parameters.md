@@ -122,7 +122,10 @@ To use these effects first requires connecting one channel to another.
 ````javascript
 channel2.connect(channel1);
 ````
-Allows `channel2` to act as a ring modulator for `channel1`.
+Allows `channel2` to act as a ring modulator for `channel1` and allows `channel1` to hard sync to `channel2` when the relevant parameters are adjusted.
 
 ## Synth.Param.RING_MODULATION
 This parameter controls how much this channel is effected by ring modulation by a signal coming from another channel. On a scale of 0 (no ring modulation) to 100 (classic ring modulation).
+
+## Synth.Param.SYNC
+The parameter, which has a value of 0 or 1, enables or disables hard sync.
