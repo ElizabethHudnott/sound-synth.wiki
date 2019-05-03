@@ -11,11 +11,25 @@ Value | Meaning
 
 When sampled sounds are used the meanings attached to these values are a bit different.  In this case the value of `Synth.Param.DURATION` is ignored and `Synth.Gate.TRIGGER` does not cause the envelope generator to schedule a release phase. The sampled sound stops either when playback reaches the end of sound sample (but not if looping is enabled!) or when a release phase is explicitly scheduled using `Synth.Gate.CLOSED`, or if the note is stopped using `Synth.Gate.CUT`.
 
+There are three further values. `Synth.Gate.MULTI_TRIGGER` and `Synth.Gate.REOPEN` are similar to `Synth.Gate.TRIGGER` and `Synth.Gate.OPEN` respectively. The difference is that `Synth.Gate.OPEN` and `Synth.Gate.TRIGGER` always fade up from silence even when there was other sound already playing whereas `Synth.Gate.MULTI_TRIGGER` and `Synth.Gate.REOPEN` fade up (if necessary) from whatever position the volume happens to already be at.  Our final value, `Synth.Gate.MULTI_TRIGGERABLE`, isn't a valid value in itself but it can be added to either `Synth.Gate.OPEN` or `Synth.Gate.TRIGGER` to produce `Synth.Gate.REOPEN` or `Synth.Gate.MULTI_TRIGGER` respectively.
+
+The relationship between these different options and the stages of the AHDSR envelope (Attack, Hold, Decay, Sustain, Release) is shown in the following table.
+
+Value | Begins with Silence | Fades Sound In (AHD) | Fades Sound Out (Release)
+-|-|-|-
+`Synth.Gate.OPEN`              | Yes | Yes | No
+`Synth.Gate.CLOSED`            | No  | No  | Yes
+`Synth.Gate.TRIGGER`           | Yes | Yes | Yes (with oscillator) / No (with samples)
+`Synth.Gate.CUT`               | Yes | No  | No
+`Synth.Gate.REOPEN`            | No  | Yes | No
+`Synth.Gate.MULTI_TRIGGER`     | No  | Yes | Yes (with oscillator) / No (with samples)
+`Synth.Gate.MULTI_TRIGGERABLE` | No  | Yes | Depends which value you add to it
+
 # Sound Generation
 Sound is synthesized mathematically using an oscillator. The oscillator can also regulate the speed of other devices such as the noise generator. Alternatively, a recorded sound can be recreated from a sound sample (WAV, MP3, MP4...).
 
 ## Synth.Param.WAVEFORM
-This parameter determines the shape of the oscillating waveform. Valid values are `Synth.Waveform.PULSE`, `Synth.Waveform.SAWTOOTH`,  `Synth.Waveform.TRIANGLE`, `Synth.Waveform.NOISE` and `Synth.Waveform.POP`. The speed of the white noise is proportional to the frequency of the oscillator although the noise waveform itself does not oscillate and neither does the pop.
+This parameter determines the shape of the oscillating waveform. Valid values are `Synth.Waveform.PULSE`, `Synth.Waveform.SAWTOOTH`,  `Synth.Waveform.TRIANGLE`, `Synth.Waveform.NOISE` and `Synth.Waveform.POP`. The speed of the noise is proportional to the frequency of the oscillator although the noise waveform itself does not oscillate and neither does the pop.
 
 A combination of values can be added together (e.g. `Synth.Waveform.TRIANGLE + Synth.Waveform.SAWTOOTH`), in which case the binary bits of the individual waveforms are ANDed together.
 
@@ -23,7 +37,10 @@ A combination of values can be added together (e.g. `Synth.Waveform.TRIANGLE + S
 This parameter switches between using the oscillator generate the sound versus using sampled sounds. Normal values are `Synth.Source.OSCILLATOR` or `Synth.Source.SAMPLE`, although any value between 0 and 100 is technically possible.
 
 ## Synth.Param.PULSE_WIDTH
-This parameter determines the widths of the peaks relative to the troughs when the pulse waveform is selected. Its value is a percentage and it specifies the percentage of time for which the oscillator outputs peaks.
+This parameter determines the widths of the peaks relative to the troughs when the pulse waveform is selected. Its value is a percentage and it specifies the percentage of time for which the oscillator outputs peaks. Using a 50% value creates a square wave.
+
+## Synth.Param.MIN_PULSE_WIDTH and Synth.Param.MAX_PULSE_WIDTH
+These are similar to the `Synth.Param.PULSE_WIDTH` parameter, but instead of using a single width and creating a chain of equal width pulses these parameters allow you to make each consecutive pulse a different width from the one that preceded it. This uses an LFO (Low Frequency Oscillator), so see the section on LFOs for further information.
 
 ## Synth.Param.SAMPLE
 When using sampled sounds this parameter selects which of the available sampled sounds is played. See the [Sampled Sounds](Sampled-Sounds) page for more information about using sampled sounds.
@@ -35,11 +52,8 @@ This parameter sets the position (in seconds) to begin playing a sample from. If
 Varying the pitch is discussed in a separate section about sound frequency.
 
 # Amplitude Envelope
-## Synth.Param.DELAY
-This parameter gives the delay time in milliseconds. Any sound previously playing will fade out during this period.
-
 ## Synth.Param.VELOCITY
-This parameter describes the velocity with which the present note was created as a percentage of the loudest possible sound. The whole ADSR envelope is scaled by this amount.
+This parameter describes the velocity with which the present note was created as a percentage of the loudest possible sound. The whole AHDSR envelope is scaled by this amount.
 
 ## Synth.Param.ATTACK
 This parameter describes the instrument's attack time in milliseconds.
@@ -57,7 +71,7 @@ This parameter describes the sustain level, as a percentage.
 This parameter describes the release time in milliseconds.
 
 ## Synth.Param.DURATION
-This parameter describes the amount of time in milliseconds between the onset of a note and the beginning of its release phase when using the `Synth.Gate.TRIGGER` setting. This parameter is ignored when using sampled sounds.
+This parameter describes the amount of time in milliseconds between the onset of a note and the beginning of its release phase when using the `Synth.Gate.TRIGGER` or `Synth.Gate.MULTI_TRIGGER` settings. The duration parameter is ignored when using sampled sounds. Zero, meaning "auto", can be used as a special value to indicate that the real duration should be calculated from the sum of the lengths of the attack, hold and decay stages (i.e. no sustain time is used). An alternative method of controlling a note's duration is to schedule two separate parameter changes, one that sets the `Synth.Param.GATE` parameter to `Synth.Gate.OPEN`, and another at a later time that sets it to `Synth.Gate.CLOSED`.
 
 # Frequency
 ## Synth.Param.FREQUENCY
@@ -70,13 +84,7 @@ This parameter also controls the frequency of the oscillator but this time expre
 This parameter can be used to detune the oscillator (or a sampled sound) by an amount expressed in cents (100ths of a semitone).
 
 # Vibrato
-Vibrato continuously varies the pitch up and and down around a central note. The central note is adjusted by setting one or more of the frequency parameters described above. Vibrato is an example of [modulation](https://en.wikipedia.org/wiki/Modulation), which is using one waveform to vary another.  It's also an application of a Low Frequency Oscillator (LFO) because the pitch only varies slowly.  The maximum frequency supported by the synthesizer for LFOs is 25Hz, so the fastest vibrato possible is 25 oscillations per second.
-
-## Synth.Param.VIBRATO_WAVEFORM
-The shape of the modulator waveform. Valid values are `'sine'`, `'square'`, `'sawtooth'` and `'triangle'`.
-
-## Synth.Param.VIBRATO_RATE
-The speed of the pitch oscillations, in Hertz.
+Vibrato continuously varies the pitch up and and down around a central note. The central note is adjusted by setting one or more of the frequency parameters described above. Vibrato is an example of [modulation](https://en.wikipedia.org/wiki/Modulation), which is using one waveform to vary another.  It's also an application of a Low Frequency Oscillator (LFO) because the pitch only varies slowly.  The maximum frequency supported by the synthesizer for LFOs is 20Hz, so the fastest vibrato possible is 20 oscillations per second.
 
 ## Synth.Param.VIBRATO_EXTENT
 The difference between the highest frequency and the lowest frequency, in cents.
@@ -85,19 +93,13 @@ The difference between the highest frequency and the lowest frequency, in cents.
 ## Synth.Param.VOLUME
 The channel's overall volume, expressed as a percentage.
 
-## Synth.Param.TREMOLO_WAVEFORM and Synth.Param.TREMOLO_RATE
-Tremolo is similar to vibrato except that it varies volume rather than frequency. These two parameters work in the same way as their vibrato equivalents.
-
 ## Synth.Param.TREMOLO_AMOUNT
-The amount of tremolo effect to apply, ranging from 0, which is no variation in volume, to 100, which varies the volume up and down between complete silence and the maximum volume set by the `Synth.Param.VOLUME` parameter.
+Tremolo is similar to vibrato except that it varies volume rather than frequency. The amount of tremolo effect to apply, ranging from 0, which is no variation in volume, to 100, which varies the volume up and down between complete silence and the maximum volume set by the `Synth.Param.VOLUME` parameter.
 
 ## Other Parameters
 See also the Amplitude Envelope section, in particular the `Synth.Param.VELOCITY` parameter, which functions somewhat like a second volume control.
 
 # Filter
-## Synth.Param.FILTERED_AMOUNT
-This parameter controls the proportion of the signal which passes through the filter. A value of 0 means the whole signal bypasses the filter and the filter is rendered ineffective. A value of 100 means all of the signal passes through the filter.
-
 ## Synth.Param.FILTER_TYPE
 This parameter controls what kind of operation the filter performs.  The filter's frequency is controlled by the `Synth.Param.FILTER_FREQUENCY` parameter.
 
