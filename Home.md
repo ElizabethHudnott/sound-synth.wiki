@@ -1,12 +1,12 @@
 # What This Is
-An attempt at doing some sound synthesis and sequencing in the browser.
+An attempt at doing some sound synthesis and sequencing in the browser for my own amusement.  I'm not a musician or all that knowledgeable about synthesizers. I just enjoy programming, math, learning new things, modern browser APIs and creative exploration of new topics.
 
-Sources of inspiration:
+Some sources of inspiration:
 * Commodore 64 SID chip
 * The original Sound Blaster card
 * Tracker programs on the Amiga, particularly ProTracker
 
-This project isn't an attempt to directly emulate any of these but it does contain aspects inspired by each of them.
+This project isn't an attempt to directly emulate any of these but it will contain aspects inspired by each of them.
 
 # Requirements
 The synthesizer uses Audio Worklets and `cancelAndHoldAtTime()`, both of which are features only found in recent versions of Chrome browser (as of April 2019) although there is polyfill available for other browsers [[1](/GoogleChromeLabs/audioworklet-polyfill), [2](/the-monochord/cancelandholdattime-polyfill)].
