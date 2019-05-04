@@ -58,6 +58,11 @@ This parameter describes the velocity with which the present note was created as
 ## Synth.Param.ATTACK
 This parameter describes the instrument's attack time in milliseconds.
 
+## Synth.Param.ATTACK_CURVE
+This parameter describes the shape of the envelope during the attack stage. A value of 0.25 produces an almost linear shape (but not quite linear). A value of 3 produces a good exponential curve. A value of 5 produces a more pronounced exponential curve, and so on.
+
+Note that low values for the attack curve don't work well with `Synth.Gate.MULTI_TRIGGER` or `Synth.Gate.REOPEN`. A low value in one of these modes causes the attack stage to overrun its allotted time and overlap with the hold stage. In a worst case scenario (with a short hold time) a nasty pop sound can be heard.
+
 ## Synth.Param.HOLD
 This parameter provides the hold time in milliseconds.
 
