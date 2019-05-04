@@ -59,7 +59,7 @@ This parameter describes the velocity with which the present note was created as
 This parameter describes the instrument's attack time in milliseconds.
 
 ## Synth.Param.ATTACK_CURVE
-This parameter describes the shape of the envelope during the attack stage. A value of 0.5 produces an almost linear shape (but not quite linear). A value of 3 produces a good exponential curve. A value of 5 produces a more pronounced exponential curve, and so on.
+This parameter describes the shape of the envelope during the attack stage. A value of 0.5 produces an almost linear shape (but not quite linear). A value of 3 produces a good (inverted) exponential curve. A value of 5 produces a more pronounced exponential curve, and so on.
 
 Note that low values for the attack curve don't work well with `Synth.Gate.MULTI_TRIGGER` or `Synth.Gate.REOPEN`. A low value in one of these modes causes the attack stage to overrun its allotted time and overlap with the hold stage. In a worst case scenario (with a short hold time) a nasty pop sound can be heard.
 
@@ -69,11 +69,17 @@ This parameter provides the hold time in milliseconds.
 ## Synth.Param.DECAY
 This parameter describes the instrument's decay time in milliseconds.
 
+## Synth.Param.DECAY_SHAPE
+This parameter describes the shape of the envelope during the decay stage. This time the options are limited to either `ChangeType.LINEAR` or `ChangeType.EXPONENTIAL`.
+
 ## Synth.Param.SUSTAIN
 This parameter describes the sustain level, as a percentage.
 
 ## Synth.Param.RELEASE
 This parameter describes the release time in milliseconds.
+
+## Synth.Param.RELEASE_SHAPE
+This parameter describes the shape of the envelope during the release stage. Again the options are limited to `ChangeType.LINEAR` and `ChangeType.EXPONENTIAL`.
 
 ## Synth.Param.DURATION
 This parameter describes the amount of time in milliseconds between the onset of a note and the beginning of its release phase when using the `Synth.Gate.TRIGGER` or `Synth.Gate.MULTI_TRIGGER` settings. The duration parameter is ignored when using sampled sounds. Zero, meaning "auto", can be used as a special value to indicate that the real duration should be calculated from the sum of the lengths of the attack, hold and decay stages (i.e. no sustain time is used). An alternative method of controlling a note's duration is to schedule two separate parameter changes, one that sets the `Synth.Param.GATE` parameter to `Synth.Gate.OPEN`, and another at a later time that sets it to `Synth.Gate.CLOSED`.
@@ -89,10 +95,30 @@ This parameter also controls the frequency of the oscillator but this time expre
 This parameter can be used to detune the oscillator (or a sampled sound) by an amount expressed in cents (100ths of a semitone).
 
 # Vibrato
-Vibrato continuously varies the pitch up and and down around a central note. The central note is adjusted by setting one or more of the frequency parameters described above. Vibrato is an example of [modulation](https://en.wikipedia.org/wiki/Modulation), which is using one waveform to vary another.  It's also an application of a Low Frequency Oscillator (LFO) because the pitch only varies slowly.  The maximum frequency supported by the synthesizer for LFOs is 20Hz, so the fastest vibrato possible is 20 oscillations per second.
+Vibrato continuously varies the pitch up and and down around a central note. The central note is adjusted by setting one of the frequency parameters previously described. Vibrato is an example of [modulation](https://en.wikipedia.org/wiki/Modulation), which is using one waveform to vary another.  It's also an application of a Low Frequency Oscillator (LFO) because the pitch only varies slowly.  The maximum frequency supported by the synthesizer for LFOs is 20Hz, so the fastest vibrato possible is 20 oscillations per second.
 
 ## Synth.Param.VIBRATO_EXTENT
 The difference between the highest frequency and the lowest frequency, in cents.
+
+## Synth.Param.VIBRATO_LFO
+This parameter specifies which LFO to use to generate the vibrato effect (number 1 or number 2).
+
+# LFOs
+These control the speed of effects like vibrato, tremolo and so on.
+
+## Synth.Param.LFO1_WAVEFORM
+The shape of the curve to use: `'sine'`, `'square'`, `'sawtooth'` or `'triangle'`. Using `'square'` means the thing you're modifying (such as pitch in the case of vibrato) alternates between exactly two values, whereas `'sine'` causes a smooth variation between the minimum and maximum values. `'sawtooth'` and `'triangle'` create slightly jittery transitions.
+
+## Synth.Param.LFO1_RATE
+The speed of the variations in Hz. The maximum value is 20Hz.
+
+## Synth.Param.LFO1_FADE
+
+## Synth.Param.LFO1_DELAY
+
+## Synth.Param.LFO1_ATTACK
+
+## Synth.Param.LFO1_RATE_MOD
 
 # Amplitude
 ## Synth.Param.VOLUME
