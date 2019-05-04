@@ -110,7 +110,7 @@ These control the speed of effects like vibrato, tremolo and so on.
 The shape of the curve to use: `'sine'`, `'square'`, `'sawtooth'` or `'triangle'`. Using `'square'` means the thing you're modifying (such as pitch in the case of vibrato) alternates between exactly two values, whereas `'sine'` causes a smooth variation between the minimum and maximum values. `'sawtooth'` and `'triangle'` create slightly jittery transitions.
 
 ## Synth.Param.LFO1_RATE
-The speed of the variations in Hz. The maximum value is 20Hz.
+The speed of the variations in Hertz. The maximum value is 20Hz.
 
 ## Synth.Param.LFO1_FADE
 
