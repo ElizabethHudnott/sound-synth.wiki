@@ -101,7 +101,7 @@ Vibrato continuously varies the pitch up and and down around a central note. The
 The difference between the highest frequency and the lowest frequency, in cents.
 
 ## Synth.Param.VIBRATO_LFO
-This parameter specifies which LFO to use to generate the vibrato effect (number 1 or number 2).
+This parameter specifies which LFO to use to generate the vibrato effect (number 1, 2 or 3).
 
 # LFOs
 These control the speed of effects like vibrato, tremolo and so on.
@@ -113,19 +113,26 @@ The shape of the curve to use: `'sine'`, `'square'`, `'sawtooth'` or `'triangle'
 The speed of the variations in Hertz. The maximum value is 20Hz.
 
 ## Synth.Param.LFO1_FADE
+This parameter accepts one of the two values: `Synth.Direction.UP` or `Synth.Direction.DOWN`. Each time a note is struck the sound can either begin without any effect added (vibrato, tremolo, etc.), with the intensity of the effect fading in gradually over time, or alternatively the sound can begin with the maximum amount of effect and the intensity decreasing over time.  By setting both the `Synth.Param.LFO1_DELAY` and `Synth.Param.LFO1_ATTACK` parameters to 0 it's also possible to have a consistent, fixed amount of effect.
 
 ## Synth.Param.LFO1_DELAY
+This parameter controls the amount of time before the effect starts to fade in or fade out.
 
 ## Synth.Param.LFO1_ATTACK
+This parameter controls the amount of time the effect takes to fade in or fade out.
 
 ## Synth.Param.LFO1_RATE_MOD
+This parameter allows both the rate to fade in (or fade out) in addition to the intensity of the effect. A value of 1 disables this feature and keeps the rate fixed at the rate specified by the `Synth.Param.LFO1_RATE` parameter. A value of 0.5 means that the rate begins at half the rate specified by the `Synth.Param.LFO1_RATE` parameter and increases to the full rate when the fade in is complete (or ends at half the rate in fade out mode).
+
+## Synth.Param.RETRIGGER
+
 
 # Amplitude
 ## Synth.Param.VOLUME
 The channel's overall volume, expressed as a percentage.
 
-## Synth.Param.TREMOLO_AMOUNT
-Tremolo is similar to vibrato except that it varies volume rather than frequency. The amount of tremolo effect to apply, ranging from 0, which is no variation in volume, to 100, which varies the volume up and down between complete silence and the maximum volume set by the `Synth.Param.VOLUME` parameter.
+## Synth.Param.TREMOLO_DEPTH
+Tremolo is similar to vibrato except that it varies volume rather than frequency. The amount (or depth) of tremolo effect to apply ranges from 0, which is no variation in volume, to 100, which varies the volume up and down between complete silence and the maximum level set by the `Synth.Param.VOLUME` parameter.
 
 ## Other Parameters
 See also the Amplitude Envelope section, in particular the `Synth.Param.VELOCITY` parameter, which functions somewhat like a second volume control.
@@ -158,7 +165,7 @@ channel2.connect(channel1);
 Allows `channel2` to act as a ring modulator for `channel1` and allows `channel1` to hard sync to `channel2` when the relevant parameters are adjusted.
 
 ## Synth.Param.RING_MODULATION
-This parameter controls how much this channel is effected by ring modulation by a signal coming from another channel. On a scale of 0 (no ring modulation) to 100 (classic ring modulation).
+This parameter controls how much this channel is effected by ring modulation with a signal coming from another channel. On a scale of 0 (no ring modulation) to 100 (classic ring modulation).
 
 ## Synth.Param.SYNC
 The parameter, which has a value of 0 or 1, enables or disables hard sync.
