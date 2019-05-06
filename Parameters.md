@@ -104,7 +104,7 @@ The difference between the highest frequency and the lowest frequency, in cents.
 This parameter specifies which LFO to use to generate the vibrato effect (number 1, 2 or 3).
 
 # LFOs
-These control the speed of effects like vibrato, tremolo and so on.
+These control effects like vibrato, tremolo and so on.
 
 ## Synth.Param.LFO1_WAVEFORM
 The shape of the curve to use: `'sine'`, `'square'`, `'sawtooth'` or `'triangle'`. Using `'square'` means the thing you're modifying (such as pitch in the case of vibrato) alternates between exactly two values, whereas `'sine'` causes a smooth variation between the minimum and maximum values. `'sawtooth'` and `'triangle'` create slightly jittery transitions.
