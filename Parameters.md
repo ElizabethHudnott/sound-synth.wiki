@@ -125,7 +125,13 @@ This parameter controls the amount of time the effect takes to fade in or fade o
 This parameter allows both the rate to fade in (or fade out) in addition to the intensity of the effect. A value of 1 disables this feature and keeps the rate fixed at the rate specified by the `Synth.Param.LFO1_RATE` parameter. A value of 0.5 means that the rate begins at half the rate specified by the `Synth.Param.LFO1_RATE` parameter and increases to the full rate when the fade in is complete (or ends at half the rate in fade out mode).
 
 ## Synth.Param.RETRIGGER
+This parameter takes the value 1 (enabled) or 0 (disabled). Retrigger causes the low frequency oscillator to restart from the beginning of its waveform each time a note is struck. For example, if the LFO is wired to produce a vibrato effect using a sine wave as the LFO's waveform and retrigger is enabled then each note starts at the pitch you'd expect it to normally be tuned to because sin(0)=0, so the LFO doesn't initially cause any deviation in pitch. With retrigger turned off then depending on exactly when the note is struck the LFO's sin(x) function could output any value between -1 and 1, which will then be scaled using the value of the `Synth.Param.VIBRATO_EXTENT`, which could be quite a big variation in pitch depending on how your vibrato is set, which is pitch variation we want to have to achieve the effect, but it can sound a bit weird without the retrigger option enabled.
 
+Because of the simplistic way I've implemented it, the retrigger option comes with some limitations.
+- Retrigger mode doesn't work if the LFO's frequency is set below 1Hz.
+- Retrigger mode and the `Synth.Param.LFO1_RATE_MOD` parameter can't be used simultaneously. Enabling retrigger mode will reset `Synth.Param.LFO1_RATE_MOD` to 1.
+- Requests to change the value of `Synth.Param.LFO1_RATE` will be delayed slightly when retrigger mode is enabled and the change won't take place until the next time the LFO's output value reaches 0.
+- Requests to change the value of `Synth.Param.LFO1_RATE` using `Synth.ChangeType.LINEAR` or `Synth.ChangeType.EXPONENTIAL` will use `Synth.ChangeType.SET` instead.
 
 # Amplitude
 ## Synth.Param.VOLUME
