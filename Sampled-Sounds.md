@@ -25,7 +25,7 @@ system.removeSample(sampleNumber);
 ````
 
 ## Setting the Sampled Note
-In order to reproduce the correct pitch for each note the system needs to know which note was being played on the sampled instrument when the sample was recorded. This can be set at any time after the `loadSample()` method was invoked (even before the callback executes).
+In order to reproduce the correct pitch for each note the system needs to know which note was being played on the sampled instrument when the sample was recorded. This can be set at any time after the `loadSample()` method is invoked (even before the callback executes).
 
 ````javascript
 system.sampledNote[sampleNumber] = midiNoteNumber;
