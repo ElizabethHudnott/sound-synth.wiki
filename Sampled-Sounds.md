@@ -2,7 +2,7 @@
 ## Adding Samples to the Sample Bank
 ### Loading a Sample from a URL
 ````javascript
-system.loadSample(0, url, callback);
+system.loadSampleFromURL(0, url, callback);
 ````
 
 This loads the sample stored at the specified URL into the first position in the sample bank (assuming your `Synth.System` object is called `system`). Specifying a callback function to call when the loading process has completed is mandatory. The callback is called with three arguments.
@@ -12,6 +12,21 @@ Argument | Value
 1st argument | The requested URL.
 2nd argument | `true` if the sample was loaded successfully, or `false` if an error occurred.
 3rd argument | An error message, if an error occurred.
+
+### Loading Samples from a HTML Form (Input Element / FileList)
+````javascript
+system.loadSamplesFromHTML(0, inputElement.files, callback);
+````
+In this case the number specifies the position in the sample bank to place the *first uploaded sample*. It's possible to load multiple samples into adjacent positions in the sample bank in a single operation if the `<input>` tag has a `multiple` attribute.  The callback is called once for each file.
+
+The callback has four parameters.
+
+Argument | Value
+-|-
+1st argument | The original `FileList` object.
+2nd argument | The index of the particular file within the `FileList`.
+3nd argument | `true` if the sample was loaded successfully, or `false` if an error occurred.
+4th argument | An error message, if an error occurred.
 
 ### Using an Existing AudioBuffer
 ````javascript
