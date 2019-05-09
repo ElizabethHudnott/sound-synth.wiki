@@ -1,8 +1,9 @@
 # Methods and Properties of Synth.System Objects
 ## Adding Samples to the Sample Bank
 When trying to decode a sample, the system will attempt the following methods.
-1. First it will attempt to use the browser's built-in capability to decode audio files.
-1. Otherwise, if the browser cannot identify the file type as being one which it supports, then the synthesizer will assume it's an 8KHz mono LPCM RAW file.
+1. First, it will attempt to use the browser's built-in capability to decode audio files.
+1. Second, if the browser cannot identify the file type as being one which it natively supports, then the synthesizer will check if it's an Amiga 8SVX / IFF file, and if it is then it'll decode it using a decoder written in JavaScript.
+1. Otherwise, the synthesizer will assume it's an 8KHz mono LPCM RAW file and interpret it as such.
 
 ### Loading a Sample from a URL
 ````javascript
