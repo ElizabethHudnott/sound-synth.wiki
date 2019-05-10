@@ -133,8 +133,8 @@ This parameter takes the value 1 (enabled) or 0 (disabled). Retrigger causes the
 Because of the simplistic way I've implemented it, the retrigger option comes with some limitations.
 - Retrigger mode doesn't work if the LFO's frequency is set below 1Hz.
 - Retrigger mode and the `Synth.Param.LFO1_RATE_MOD` parameter can't be used simultaneously. Enabling retrigger mode will reset `Synth.Param.LFO1_RATE_MOD` to 1.
-- Requests to change the value of `Synth.Param.LFO1_RATE` will be delayed slightly when retrigger mode is enabled and the change won't take place until the next time the LFO's output value reaches 0.
-- Requests to change the value of `Synth.Param.LFO1_RATE` using `Synth.ChangeType.LINEAR` or `Synth.ChangeType.EXPONENTIAL` will use `Synth.ChangeType.SET` instead.
+- Requests to change the value of `Synth.Param.LFO1_RATE` will be delayed slightly when retrigger mode is enabled. The change won't take place until the next time the LFO's output value reaches 0.
+- Requests to change the value of `Synth.Param.LFO1_RATE` using `Synth.ChangeType.LINEAR` or `Synth.ChangeType.EXPONENTIAL` will use `Synth.ChangeType.SET` instead when retrigger mode is enabled.
 
 # Amplitude
 ## Synth.Param.VOLUME
