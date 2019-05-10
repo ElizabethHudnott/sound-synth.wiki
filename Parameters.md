@@ -110,7 +110,10 @@ These control effects like vibrato, tremolo and so on.
 The shape of the curve to use: `'sine'`, `'square'`, `'sawtooth'` or `'triangle'`. Using `'square'` means the thing you're modifying (such as pitch in the case of vibrato) alternates between exactly two values, whereas `'sine'` causes a smooth variation between the minimum and maximum values. `'sawtooth'` and `'triangle'` create slightly jittery transitions.
 
 ## Synth.Param.LFO1_RATE
-The speed of the variations in Hertz. The maximum value is 20Hz.
+This parameter controls the speed of the variations, in Hertz. The maximum value is 20Hz.
+
+## Synth.Param.LFO1_GAIN
+This parameter controls the amplitude (or extent) of the effect(s) driven by the LFO. Each effect has it's own individual controls for this purpose so it's rarely necessary to fine tune the value of this parameter, although it can be a handy way to adjust several different effects simultaneously. A value of -100 is particularly useful because it causes the shape of the LFO's waveform to become inverted.
 
 ## Synth.Param.LFO1_FADE
 This parameter accepts one of the two values: `Synth.Direction.UP` or `Synth.Direction.DOWN`. Each time a note is struck the sound can either begin without any effect added (vibrato, tremolo, etc.), with the intensity of the effect fading in gradually over time, or alternatively the sound can begin with the maximum amount of effect and the intensity decreasing over time.  By setting both the `Synth.Param.LFO1_DELAY` and `Synth.Param.LFO1_ATTACK` parameters to 0 it's also possible to have a consistent, fixed amount of effect.
@@ -170,8 +173,16 @@ channel2.connect(channel1);
 ````
 Allows `channel2` to act as a ring modulator for `channel1` and allows `channel1` to hard sync to `channel2` when the relevant parameters are adjusted.
 
-## Synth.Param.RING_MODULATION
+## Synth.Param.RING_MOD
 This parameter controls how much this channel is effected by ring modulation with a signal coming from another channel. On a scale of 0 (no ring modulation) to 100 (classic ring modulation).
 
 ## Synth.Param.SYNC
 The parameter, which has a value of 0 or 1, enables or disables hard sync.
+
+# Sequencing
+
+## Synth.Param.LOOP_START
+Setting this parameter marks the starting point of a loop.  The value the parameter is set to isn't important and if you wish you can use `Synth.Change.Mark` instead of creating a new instance of the `Synth.Change` class. Loops only work when the parameter changes are executed inside a `Pattern` and the loop parameters must be set in Column 0 of the pattern.
+
+## Synth.Param.LOOPS
+This parameter causes the sequencer to repeat a piece of the current pattern between a previous row where the `Synth.Param.LOOP_START` parameter was set (or the beginning if it wasn't set) and the current row.  The value of the parameter determines the number of repetitions.
