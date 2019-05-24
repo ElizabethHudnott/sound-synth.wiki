@@ -1,10 +1,10 @@
 # What This Is
-An attempt at doing some sound synthesis and sequencing in the browser for my own amusement.  I'm not a musician or all that knowledgeable about synthesizers. I just enjoy programming, math, learning new things, modern browser APIs and creative exploration of new topics.
+This project is an attempt at doing some sound synthesis and sequencing in the browser for my own amusement.  I'm not a musician or all that knowledgeable about synthesizers. I just enjoy programming, math, learning new things, using modern browser APIs and creative exploration of new topics.
 
 Some sources of inspiration:
-* Commodore 64 SID chip
+* The Commodore 64 SID chip
 * The original Sound Blaster card
-* Tracker programs on the Amiga, particularly ProTracker
+* Tracker programs on the Amiga and other platforms, particularly ProTracker
 
 This project isn't an attempt to directly emulate any of these but it will contain aspects inspired by each of them.
 
@@ -43,15 +43,12 @@ changes.set(Synth.Param.Gate, new Synth.Change(Synth.ChangeType.SET, Synth.Gate.
 channel1.setParameters(changes, 0);
 ````
 
-The second argument to the `setParameters` method determines when the parameter change occurs. It's measured by the number of steps since `system.start()` was called. Each step lasts 1/50th of a second. The timer can be reset to 0 by calling `system.begin()`. The step number can be omitted, in which case the changes are applied at the next time step which falls after the present time.
+The second argument to the `setParameters()` method determines when the parameter change occurs. It's measured by the number of steps since `system.start()` was called. Each step lasts 1/50th of a second. The timer can be reset to 0 by calling `system.begin()`. The step number can be omitted, in which case the changes are applied at the next time step that falls after the present time. When you have parameter changes scheduled at multiple times then each successive call to `setParameters()` needs to use a monotonically increasing step number (unless `system.begin()` is called).
 
 For more information see the [Parameters](Parameters) and [Change Types](Change-Types) pages.
 
-Should you need to, the last value set for a particular parameter can be read directly from the parameters array. For example:
+Should you need to then the last value set for a particular parameter can be read directly from the parameters array. For example:
 
 ````javascript
 gate = channel1.parameters[Synth.Param.GATE];
 ````
-
-# Design Philosophy
-Some limitations (such as 1/50th second being the smallest unit of time available) are intentional and have been put there to give the system a retro feel. The underlying Web Audio API which I use to build this project doesn't have these restrictions.
