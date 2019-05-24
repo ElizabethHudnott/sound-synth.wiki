@@ -43,7 +43,7 @@ This parameter determines the widths of the peaks relative to the troughs when t
 These are similar to the `Synth.Param.PULSE_WIDTH` parameter, but instead of using a single width and creating a chain of equal width pulses these parameters allow you to make each consecutive pulse a different width from the one that preceded it. This uses an LFO (Low Frequency Oscillator), so see the section on LFOs for further information.
 
 ## Synth.Param.SAMPLE
-When using sampled sounds this parameter selects which of the available sampled sounds is played. See the [Sampled Sounds](Sampled-Sounds) page for more information about using sampled sounds.
+When using sampled sounds this parameter selects which of the available sampled sounds is played. See the [Sampled Instruments] page for more information about using sampled sounds.
 
 ## Synth.Param.SAMPLE_OFFSET
 This parameter sets the position (in seconds) to begin playing a sample from. If you want to clip off the beginning of a sampled sound then set this parameter to a non-zero value.
