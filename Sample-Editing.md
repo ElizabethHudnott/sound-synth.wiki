@@ -37,6 +37,14 @@ newSample = mySample.pingPong();
 newSample = mySample.clone();
 ````
 
+## Creating Chords
+Because the synthesizer system has a limited number of sound channels, it's useful to be able to mix a sample with pitch shifted versions of itself so that a chord pattern can be played with a single playback instruction.
+
+## Finding a Sample's Peak Amplitude
+````javascript
+sampleAmplitude = mySample.amplitude;
+````
+
 # Methods & Properties of Synth.SampledInstrument Objects
 ## Reversing All of an Instrument's Samples
 Simple reversal:
