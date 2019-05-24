@@ -12,7 +12,7 @@ A read-only property that holds one the values `'inactive'`, `'recording'` or `'
 
 # Methods of Synth.System Objects
 ## setRecordingFormat(mimeType, bitRate)
-This method can in theory be used to alter the format used to encode the captured sound. However, it's not very interesting because from the popular audio formats I tried (see [`MediaRecord.isTypeSupported()`](https://developer.mozilla.org/en-US/docs/Web/API/MediaRecorder/isTypeSupported)) Chrome only supports encoding files in WebM format (`'audio/webm'`), although it can *decode* many other formats when they're embedded inside web pages, while Firefox supports both WebM and Ogg. The `bitRate`parameter can be omitted, in which case a suitable one will be calculated automatically from the sample rate of the AudioContext. Changing the recording format will halt any recording in progress and erase the data captured so far.
+This method can in theory be used to alter the format used to encode the captured sound. However, it's not very interesting because from the popular audio formats I tried (see [`MediaRecord.isTypeSupported()`](https://developer.mozilla.org/en-US/docs/Web/API/MediaRecorder/isTypeSupported)) Chrome only supports encoding files in WebM format (`'audio/webm'`), although it can *decode* many other formats when they're embedded in web pages, while Firefox supports both WebM and Ogg. The `bitRate`parameter can be omitted, in which case a suitable one will be calculated automatically from the sample rate of the AudioContext. Changing the recording format will halt any recording in progress and erase the data captured so far.
 
 ## startRecording()
 Starts recording.
