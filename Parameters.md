@@ -9,7 +9,7 @@ Basic Value | Meaning
 `Synth.Gate.TRIGGER` | Plays sound for an amount of time specified by the `Synth.Param.DURATION` parameter and then fades to silence.
 `Synth.Gate.CUT` | Immediately stops sound from playing, ignoring `Synth.Param.RELEASE`.
 
-When sampled sounds are used the meanings attached to these values are a bit different.  In this case the value of `Synth.Param.DURATION` is ignored and `Synth.Gate.TRIGGER` does not cause the envelope generator to schedule a release phase. The sampled sound stops either when playback reaches the end of sound sample (but not if looping is enabled!) or when a release phase is explicitly scheduled using `Synth.Gate.CLOSED` or if the note is stopped using `Synth.Gate.CUT`.
+When sampled instruments are used the meanings attached to these values are a bit different.  In this case the value of `Synth.Param.DURATION` is ignored and `Synth.Gate.TRIGGER` does not cause the envelope generator to schedule a release phase. The sampled sound stops playing either when playback reaches the end of sound sample (but not if looping is enabled!) or when a release phase is explicitly scheduled using `Synth.Gate.CLOSED` or if the note is stopped using `Synth.Gate.CUT`.
 
 There are three further values. `Synth.Gate.MULTI_TRIGGER` and `Synth.Gate.REOPEN` are similar to `Synth.Gate.TRIGGER` and `Synth.Gate.OPEN` respectively. The difference is that `Synth.Gate.OPEN` and `Synth.Gate.TRIGGER` always fade up from silence even when there was other sound already playing, whereas `Synth.Gate.MULTI_TRIGGER` and `Synth.Gate.REOPEN` fade up (if necessary) from whatever value the volume happens to already be at.  Our final value, `Synth.Gate.MULTI_TRIGGERABLE`, isn't a valid value in itself but it can be added to either `Synth.Gate.OPEN` or `Synth.Gate.TRIGGER` to produce `Synth.Gate.REOPEN` or `Synth.Gate.MULTI_TRIGGER`.
 
@@ -34,7 +34,7 @@ This parameter determines the shape of the oscillating waveform. Valid values ar
 A combination of values can be added together (e.g. `Synth.Waveform.TRIANGLE + Synth.Waveform.SAWTOOTH`), in which case the binary bits of the individual waveforms are ANDed together.
 
 ## Synth.Param.SOURCE
-This parameter switches between using the oscillator to generate sound or using sampled sounds. Normal values are `Synth.Source.OSCILLATOR` or `Synth.Source.SAMPLE`, although any value between 0 and 100 is technically possible.
+This parameter switches between using the oscillator to generate sound or using sampled instruments. Normal values are `Synth.Source.OSCILLATOR` or `Synth.Source.SAMPLE`, although any value between 0 and 100 is technically possible.
 
 ## Synth.Param.PULSE_WIDTH
 This parameter determines the widths of the peaks relative to the troughs when the pulse waveform is selected. Its value is a percentage and it specifies the percentage of time for which the oscillator outputs peaks. Setting the width to 50% creates a square wave.
@@ -43,7 +43,7 @@ This parameter determines the widths of the peaks relative to the troughs when t
 These are similar to the `Synth.Param.PULSE_WIDTH` parameter, but instead of using a single width and creating a chain of equal width pulses these parameters allow you to make each consecutive pulse a different width from the one that preceded it. This uses an LFO (Low Frequency Oscillator), so see the section on LFOs for further information.
 
 ## Synth.Param.SAMPLE
-When using sampled sounds this parameter selects which of the available sampled sounds is played. See the [Sampled Instruments] page for more information about using sampled sounds.
+When using sampled instruments this parameter selects which of the available sampled instruments is played. See the [Sampled Instruments](Sampled-Instruments) page for more information about using sampled instruments.
 
 ## Synth.Param.SAMPLE_OFFSET
 This parameter sets the position (in seconds) to begin playing a sample from. If you want to clip off the beginning of a sampled sound then set this parameter to a non-zero value.
@@ -82,7 +82,7 @@ This parameter describes the release time in milliseconds.
 This parameter describes the shape of the envelope during the release stage. Again, options are limited to `ChangeType.LINEAR` and `ChangeType.EXPONENTIAL`.
 
 ## Synth.Param.DURATION
-This parameter describes the amount of time in milliseconds between the onset of a note and the beginning of its release phase when using the `Synth.Gate.TRIGGER` or `Synth.Gate.MULTI_TRIGGER` settings. The duration parameter is ignored when using sampled sounds. Zero, meaning "auto", can be used as a special value to indicate that the real duration should be calculated as the sum of the lengths of the attack, hold and decay stages (i.e. no sustain time is used). An alternative method of controlling a note's duration is to schedule two separate parameter changes, one that sets the `Synth.Param.GATE` parameter to `Synth.Gate.OPEN` and another that sets it to `Synth.Gate.CLOSED`.
+This parameter describes the amount of time in milliseconds between the onset of a note and the beginning of its release phase when using the `Synth.Gate.TRIGGER` or `Synth.Gate.MULTI_TRIGGER` settings. The duration parameter is ignored when using sampled instruments. Zero, meaning "auto", can be used as a special value to indicate that the real duration should be calculated as the sum of the lengths of the attack, hold and decay stages (i.e. no sustain time is used). An alternative method of controlling a note's duration is to schedule two separate parameter changes, one that sets the `Synth.Param.GATE` parameter to `Synth.Gate.OPEN` and another that sets it to `Synth.Gate.CLOSED`.
 
 # Frequency
 ## Synth.Param.FREQUENCY
@@ -92,7 +92,7 @@ This parameter controls the frequency of the oscillator, in Hertz.
 This parameter also controls the frequency of the oscillator but this time expressed as an array of [MIDI note numbers](http://www.inspiredacoustics.com/en/MIDI_note_numbers_and_center_frequencies). If the array contains more than one number then a broken chord is played. See the sequencing section for more information about playing chords.
 
 ## Synth.Param.DETUNE
-This parameter can be used to detune the oscillator (or a sampled sound) by an amount expressed in cents (100ths of a semitone).
+This parameter can be used to detune the oscillator (or a sampled instrument) by an amount expressed in cents (100ths of a semitone).
 
 # Vibrato
 Vibrato continuously varies the pitch up and and down around a central note. The central note is adjusted by setting one of the frequency parameters previously described. Vibrato is an example of [modulation](https://en.wikipedia.org/wiki/Modulation), which is using one waveform to vary another.  It's also an application of a Low Frequency Oscillator (LFO) because the pitch only varies slowly.  The maximum frequency supported by the synthesizer for LFOs is 20Hz, so the fastest vibrato possible is 20 oscillations per second.
