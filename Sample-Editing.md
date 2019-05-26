@@ -42,6 +42,7 @@ Because the synthesizer system has a limited number of sound channels, it's usef
 ````javascript
 newSample = mySample.chord([69, 73, 76], system.getNotes(0.6));
 ````
+To avoid distorted playback, the instrument will need normalizing after creating chords.
 
 ## Finding a Sample's Peak Amplitude
 ````javascript
