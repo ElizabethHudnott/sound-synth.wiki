@@ -6,7 +6,8 @@ Some methods modify the sample "in place", that is, they overwrite the previous 
 Category | Applies To
 -|-
 Modification in place | `amplify()`, `removeOffset()`, `reverse()`
-Returns a new sample | `chord()`, `clone()`, `pingPong()`
+Returns a new sample | `clone()`, `pingPong()`
+Returns a promise resolving to a new sample | `chord()`
 Returns some other value / Read-Only property | `amplitude`
 Modify buffer directly / Replace buffer | `buffer`
 
@@ -40,9 +41,11 @@ newSample = mySample.clone();
 ## Creating Chords
 Because the synthesizer system has a limited number of sound channels, it's useful to be able to mix a sample with pitch shifted versions of itself so that a chord pattern can be played with a single playback instruction.  For example, to create a new sample that plays a C, E, G chord with 0.6 cents/semitone of stretched tuning:
 ````javascript
-newSample = mySample.chord([69, 73, 76], system.getNotes(0.6));
+mySample.chord([69, 73, 76], system.getNotes(0.6)).then(function (newSample) {
+  ...
+});
 ````
-To avoid distorted playback, the instrument will need normalizing after creating chords.
+It's a good idea to normalize the instrument after creating chords to prevent distorted playback.
 
 ## Finding a Sample's Peak Amplitude
 ````javascript
