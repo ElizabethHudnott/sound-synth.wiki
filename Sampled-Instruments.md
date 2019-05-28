@@ -18,28 +18,20 @@ system.sampledInstruments[0] = myInstrument;
 
 # Loading a Sample from a URL
 ````javascript
-myInstrument.loadSampleFromURL(audioContext, startingNote, url, callback);
+myInstrument.loadSampleFromURL(audioContext, startingNote, url);
 ````
 
 The `startingNote` parameter allows you to have more than one sample for a single instrument. If `startingNote` equals 69 (for instance) then notes from middle C upwards will use this sample and you can load a second sample that'll be used to play notes lower than Middle C.
 
-`loadSampleFromURL` returns an instance of the `Synth.Sample` class. It's useful to keep a reference to it because this can be used to configure a sample loop and to perform some simple waveform editing functions.
-
-Specifying a callback function to invoke when the loading process has completed is mandatory. The callback is called with three arguments.
-
-Argument | Value
--|-
-1st argument | The requested URL.
-2nd argument | `true` if the sample was loaded successfully, or `false` if an error occurred.
-3rd argument | An error message, if an error occurred.
+`loadSampleFromURL()` returns a promise that resolves to a [`Resource`](Resources) object with a `Sample` object stored in its `data` property and the URL stored in its `source` property or it rejects with a [`ResourceLoadError`](Resources). It's useful to keep a reference to the `Sample` object because this can be used to configure a sample loop and to perform some simple waveform editing functions.
 
 # Loading a Sample from a HTML Form (Input Element / File object)
 ````javascript
-myInstrument.loadSampleFromFile(audioContext, startingNote, file, callback)
+myInstrument.loadSampleFromFile(audioContext, startingNote, file)
 ````
 If you have an \<input\> element on your page then an appropriate value to use for the `file` parameter of the `loadSampleFromFile()` method can be obtained by accessing the value of the input element's `.files[0]`.
 
-The callback is invoked with a single argument, which is the `File` object originally supplied. `loadSampleFromFile` also returns an instance of the `Synth.Sample` class.
+`loadSampleFromFile()` returns a promise that resolves to a [`Resource`](Resources) object with a `Sample` object stored in its `data` property and the `File` object stored in its `source` property.
 
 # Recording a Sample using the Computer's Microphone
 ## Begin Recording
