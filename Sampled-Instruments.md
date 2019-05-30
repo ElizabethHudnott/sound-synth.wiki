@@ -106,6 +106,6 @@ When trying to decode a sample, the system will attempt the following methods.
 Parameter | Function
 -|-
 `Synth.Param.INSTRUMENT` | Select which sampled instrument to use by referring to its instrument number.
-`Synth.Param.SAMPLE_OFFSET` | Allows sample playback starting from a position other than the beginning of the sample.
+`Synth.Param.OFFSET` | Allows sample playback starting from a position other than the beginning of the sample. In seconds.
 `Synth.Param.GATE` | Set to `Synth.Gate.TRIGGER` or `Synth.Gate.RETRIGGER` to start a sample playing once; `Synth.Gate.OPEN` or `Synth.Gate.REOPEN` to play the sample looped; `Synth.Gate.CLOSED` to stop looping; or `Synth.Gate.CUT` to stop playback immediately.
 `Synth.Param.ATTACK`, `Synth.Param.ATTACK_CURVE`, `Synth.Param.HOLD`, `Synth.Param.DECAY`, `Synth.Param.DECAY_SHAPE` `Synth.Param.SUSTAIN`, `Synth.Param.RELEASE`, `Synth.Param.RELEASE_SHAPE` | These parameters don't have any effect when using sampled sounds. The only AHDSR parameters which affect sampled sound playback are `Synth.Param.VELOCITY` and `Synth.Param.DURATION`.
