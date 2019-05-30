@@ -9,7 +9,7 @@ Basic Value | Meaning
 `Synth.Gate.TRIGGER` | Plays sound for an amount of time specified by the `Synth.Param.DURATION` parameter and then fades to silence.
 `Synth.Gate.CUT` | Immediately stops sound from playing, ignoring `Synth.Param.RELEASE`.
 
-When sampled instruments are used the meanings attached to these values are a bit different.  In this case the value of `Synth.Param.DURATION` is ignored and `Synth.Gate.TRIGGER` does not cause the envelope generator to schedule a release phase. The sampled sound stops playing either when playback reaches the end of sound sample (but not if looping is enabled!) or when a release phase is explicitly scheduled using `Synth.Gate.CLOSED` or if the note is stopped using `Synth.Gate.CUT`.
+When sampled instruments are used the meanings attached to these values are a bit different.  In this case the value of `Synth.Param.RELEASE` is ignored and the sound stops playing when the end of sound sample is reached (or when the note is stopped using `Synth.Gate.CUT`).
 
 There are three further values. `Synth.Gate.MULTI_TRIGGER` and `Synth.Gate.REOPEN` are similar to `Synth.Gate.TRIGGER` and `Synth.Gate.OPEN` respectively. The difference is that `Synth.Gate.OPEN` and `Synth.Gate.TRIGGER` always fade up from silence even when there was other sound already playing, whereas `Synth.Gate.MULTI_TRIGGER` and `Synth.Gate.REOPEN` fade up (if necessary) from whatever value the volume happens to already be at.  Our final value, `Synth.Gate.MULTI_TRIGGERABLE`, isn't a valid value in itself but it can be added to either `Synth.Gate.OPEN` or `Synth.Gate.TRIGGER` to produce `Synth.Gate.REOPEN` or `Synth.Gate.MULTI_TRIGGER`.
 
@@ -19,10 +19,10 @@ Value | Begins with Silence | Fades Sound In (AHD) | Fades Sound Out (Release)
 -|-|-|-
 `Synth.Gate.OPEN`              | Yes | Yes | No
 `Synth.Gate.CLOSED`            | No  | No  | Yes
-`Synth.Gate.TRIGGER`           | Yes | Yes | Yes (with oscillator) / No (with samples)
+`Synth.Gate.TRIGGER`           | Yes | Yes | Yes
 `Synth.Gate.CUT`               | Yes | No  | No
 `Synth.Gate.REOPEN`            | No  | Yes | No
-`Synth.Gate.MULTI_TRIGGER`     | No  | Yes | Yes (with oscillator) / No (with samples)
+`Synth.Gate.MULTI_TRIGGER`     | No  | Yes | Yes
 `Synth.Gate.MULTI_TRIGGERABLE` | No  | Yes | Depends which value you add to it
 
 # Sound Generation
@@ -33,9 +33,6 @@ This parameter determines the shape of the oscillating waveform. Valid values ar
 
 A combination of values can be added together (e.g. `Synth.Waveform.TRIANGLE + Synth.Waveform.SAWTOOTH`), in which case the binary bits of the individual waveforms are ANDed together.
 
-## Synth.Param.SOURCE
-This parameter switches between using the oscillator to generate sound or using sampled instruments. Normal values are `Synth.Source.OSCILLATOR` or `Synth.Source.SAMPLE`, although any value between 0 and 100 is technically possible.
-
 ## Synth.Param.PULSE_WIDTH
 This parameter determines the widths of the peaks relative to the troughs when the pulse waveform is selected. Its value is a percentage and it specifies the percentage of time for which the oscillator outputs peaks. Setting the width to 50% creates a square wave.
 
@@ -43,7 +40,7 @@ This parameter determines the widths of the peaks relative to the troughs when t
 These are similar to the `Synth.Param.PULSE_WIDTH` parameter, but instead of using a single width and creating a chain of equal width pulses these parameters allow you to make each consecutive pulse a different width from the one that preceded it. This uses an LFO (Low Frequency Oscillator), so see the section on LFOs for further information.
 
 ## Synth.Param.SAMPLE
-When using sampled instruments this parameter selects which of the available sampled instruments is played. See the [Sampled Instruments](Sampled-Instruments) page for more information about using sampled instruments.
+When using sampled instruments this parameter selects which of the available sampled instruments is played. See the [Sampled Instruments](Sampled-Instruments) page for more information about using sampled instruments. Set this parameter back to -1 (its default value) to return to synthesizing sounds using the oscillator when you're done playing sound samples.
 
 ## Synth.Param.SAMPLE_OFFSET
 This parameter sets the position (in seconds) to begin playing a sample from. If you want to clip off the beginning of a sampled sound then set this parameter to a non-zero value.
