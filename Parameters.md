@@ -39,7 +39,7 @@ This parameter determines the widths of the peaks relative to the troughs when t
 ## Synth.Param.MIN_PULSE_WIDTH and Synth.Param.MAX_PULSE_WIDTH
 These are similar to the `Synth.Param.PULSE_WIDTH` parameter, but instead of using a single width and creating a chain of equal width pulses these parameters allow you to make each consecutive pulse a different width from the one that preceded it. This uses an LFO (Low Frequency Oscillator), so see the section on LFOs for further information.
 
-## Synth.Param.SAMPLE
+## Synth.Param.INSTRUMENT
 When using sampled instruments this parameter selects which of the available sampled instruments is played. See the [Sampled Instruments](Sampled-Instruments) page for more information about using sampled instruments. Set this parameter back to -1 (its default value) to return to synthesizing sounds using the oscillator when you're done playing sound samples.
 
 ## Synth.Param.SAMPLE_OFFSET
