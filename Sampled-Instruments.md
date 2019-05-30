@@ -69,25 +69,17 @@ A suitable `HTMLSelectElement` for your GUI can obtained from the `Sampler.devic
 The `Sampler.recording` property can be used for this.
 
 # Setting the Sampled Note
-In order to reproduce the correct pitch for each note the system needs to know which note was being played on the real instrument when the sample was recorded. This can be set at any time after `loadSampleFromURL()` or `loadSampleFromFile()` is invoked (even before the callback executes).
+In order to reproduce the correct pitch for each note the system needs to know which note was being played on the real instrument when the sample was recorded.
 
 ````javascript
 mySample.sampledNote = midiNoteNumber;
 ````
 
-# Making a Sample Loop
-## Turn Looping On or Off
+# Changing the Beginning or End of the Looped Portion
 ````javascript
-myInstrument.loop = true;
+mySample.loopStart = offset1;
+mySample.loopEnd = offset2;
 ````
-
-## Changing the Beginning or End of the Looped Portion
-````javascript
-mySample.loopStart = timeInSeconds;
-mySample.loopEnd = time2InSeconds;
-````
-
-Again, these can be set at any time after invoking `loadSampleFromURL()` or `loadSampleFromFile()`.
 
 # Obtaining an Array of an Instrument's Samples or Starting Notes
 These are accessible from the instrument's `samples` and `startingNotes` properties respectively. However, **the `startingNotes` array should not be modified directly and the length of the `samples` array should not be changed directly.**
@@ -113,8 +105,7 @@ When trying to decode a sample, the system will attempt the following methods.
 # Parameters of a Sound Channel
 Parameter | Function
 -|-
-`Synth.Param.SOURCE` | Set to `Synth.Source.SAMPLE` to use a sampled instrument.
-`Synth.Param.SAMPLE` | To select which sampled instrument to use by referring to its instrument number.
-`Synth.Param.SAMPLE_OFFSET` | To have sample playback start from a position other than the beginning of the sample.
-`Synth.Param.GATE` | Set to `Synth.Gate.TRIGGER` or `Synth.Gate.RETRIGGER` to start a sample playing, `Synth.Gate.CLOSED` to fade out, or `Synth.Gate.CUT` to stop playback.
-`Synth.Param.ATTACK`, `Synth.Param.DECAY`, `Synth.Param.SUSTAIN` | Often you will want to set the attack and decay times to 0 and the sustain level to 100, as the sampled sound itself will usually already contain volume fluctuations corresponding to the attack and decay periods.
+`Synth.Param.SAMPLE` | Select which sampled instrument to use by referring to its instrument number.
+`Synth.Param.SAMPLE_OFFSET` | Allows sample playback starting from a position other than the beginning of the sample.
+`Synth.Param.GATE` | Set to `Synth.Gate.TRIGGER` or `Synth.Gate.RETRIGGER` to start a sample playing once; `Synth.Gate.OPEN` or `Synth.Gate.REOPEN` to play the sample looped; `Synth.Gate.CLOSED` to stop looping; or `Synth.Gate.CUT` to stop playback immediately.
+`Synth.Param.ATTACK`, `Synth.Param.ATTACK_CURVE`, `Synth.Param.HOLD`, `Synth.Param.DECAY`, `Synth.Param.DECAY_SHAPE` `Synth.Param.SUSTAIN`, `Synth.Param.RELEASE`, `Synth.Param.RELEASE_SHAPE` | These parameters don't have any effect when using sampled sounds. The only AHDSR parameters which affect sampled sound playback are `Synth.Param.VELOCITY` and `Synth.Param.DURATION`.
