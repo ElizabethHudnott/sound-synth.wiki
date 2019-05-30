@@ -42,7 +42,7 @@ These are similar to the `Synth.Param.PULSE_WIDTH` parameter, but instead of usi
 ## Synth.Param.INSTRUMENT
 When using sampled instruments this parameter selects which of the available sampled instruments is played. See the [Sampled Instruments](Sampled-Instruments) page for more information about using sampled instruments. Set this parameter back to -1 (its default value) to return to synthesizing sounds using the oscillator when you're done playing sound samples.
 
-## Synth.Param.SAMPLE_OFFSET
+## Synth.Param.OFFSET
 This parameter sets the position (in seconds) to begin playing a sample from. If you want to clip off the beginning of a sampled sound then set this parameter to a non-zero value.
 
 ## Other Parameters
