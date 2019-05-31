@@ -41,7 +41,7 @@ newSample = mySample.clone();
 ## Creating Chords
 Because the synthesizer system has a limited number of sound channels, it's useful to be able to mix a sample with pitch shifted versions of itself so that a chord pattern can be played with a single playback instruction.  For example, to create a new sample that plays a C, E, G chord with 0.6 cents/semitone of stretched tuning:
 ````javascript
-mySample.chord([69, 73, 76], system.getNotes(0.6)).then(function (newSample) {
+mySample.chord([60, 64, 67], system.getNotes(0.6)).then(function (newSample) {
   ...
 });
 ````
