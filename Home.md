@@ -6,7 +6,7 @@ Some sources of inspiration:
 * The original Sound Blaster card
 * Tracker programs on the Amiga and other platforms
 
-This project isn't an attempt to directly emulate any of these but it will contain aspects inspired by each of them. The new software hopes to become a modern refresh of the tracker concept and specifically targets the capabilities of browsers and the web.
+This project isn't an attempt to directly emulate any of these but it will contain aspects inspired by each of them. The new software hopes to become a modern refresh of the tracker concept that specifically targets the capabilities of browsers and the web while maintaining a retro feel that's easily accessible to beginners.
 
 # Requirements
 The synthesizer uses Audio Worklets and `cancelAndHoldAtTime()`, both of which are features only found in recent versions of Chrome browser (as of April 2019) although there is polyfill available for other browsers [[1](/GoogleChromeLabs/audioworklet-polyfill), [2](/the-monochord/cancelandholdattime-polyfill)].
@@ -14,28 +14,32 @@ The synthesizer uses Audio Worklets and `cancelAndHoldAtTime()`, both of which a
 A development server is also required because Audio Worklets can't be loaded from file:// URLs.
 
 # Getting Started
+1) Load the JavaScript.
+````html
+<script src="synth.js"></script>
+````
 
-1) Create an empty sound system.
+2) Create an empty sound system.
 
 ````javascript
 let audioContext = new AudioContext();
 let system = new Synth.System(audioContext, callback);
 ````
-The code for steps 2–4 should be placed inside your callback function to ensure everything is loaded before you create a sound channel.
+The code for steps 3–5 should be placed inside your callback function to ensure everything is loaded before you create a sound channel.
 
-2) Add one or more sound channels.
+3) Add one or more sound channels.
 
 ````javascript
 let channel1 = new Synth.SubtractiveSynthChannel(system);
 ````
 
-3) Start the system going.
+4) Start the system going.
 
 ````javascript
 system.start();
 ````
 
-4) Schedule your first parameter change.
+5) Schedule your first parameter change.
 
 ````javascript
 let changes = new Map();
@@ -43,11 +47,20 @@ changes.set(Synth.Param.Gate, new Synth.Change(Synth.ChangeType.SET, Synth.Gate.
 channel1.setParameters(changes, 0);
 ````
 
-The second argument to the `setParameters()` method determines when the parameter change occurs. It's measured by the number of steps since `system.start()` was called. Each step lasts 1/50th of a second. The timer can be reset to 0 by calling `system.begin()`. The step number can be omitted, in which case the changes are applied almost immediately. When you have parameter changes scheduled at multiple times then each successive call to `setParameters()` should use a higher step number than the previous one (unless `system.begin()` is called). I don't officially support scheduling changes out of order.
+The second argument to the `setParameters()` method determines when the parameter change occurs. It's measured according to the number of steps since `system.start()` or `system.begin()` was called. Use `system.begin()` when you want to reset the step counter to zero. Each step lasts 1/50th of a second. The step number can be omitted, in which case the changes are applied almost immediately. Each successive call to `setParameters()` should use a higher step number than the previous one (unless `system.begin()` has been called). I don't officially support scheduling changes out of order.
 
-For more information see the [Parameters](Parameters) and [Change Types](Change-Types) pages.
+For information about the specific parameters that are available and how to use them see the [Parameters](Parameters) and [Change Types](Change-Types) pages.
 
-Should you need to then the last value set for a particular parameter can be read directly from the parameters array. For example:
+A small number of parameters require invoking `setParameters()` with a third argument (which is always `true` because `false` is equivalent to omitting the parameter).
+
+````javascript
+changes.set(Synth.Param.GLISSANDO, new Synth.Change(Synth.ChangeType.SET, 1));
+channel1.setParameters(changes, 1, true);
+````
+
+The additional argument is needed because these oddball parameters don't describe instantaneous changes but they instead describe how sound changes over the course of a small chunk of time called a "line". The default line time is six steps. So in this case the glissando effect causes the pitch to rise over the course of 6/50ths second.
+
+The last value set for a particular parameter can be read directly from the parameters array.
 
 ````javascript
 gate = channel1.parameters[Synth.Param.GATE];
@@ -59,23 +72,38 @@ If you only need to change one parameter at a time then an alternative, simpler 
 ````javascript
 system.set(Synth.Param.GATE, Synth.Gate.TRIGGER);
 ````
+
 If you need a change that doesn't happen immediately then add a delay value, measured in steps.
 
 ````javascript
 system.set(Synth.Param.GATE, Synth.Gate.TRIGGER, 100); // 2 second delay
 ````
+
 Note that this parameter specifies the time relative to the current time, whereas `setParameters()` interprets times relative to some Time 0.
 
 If you want to fade the change in gradually then add a [change type](Change-Types).
 
 ````javascript
-system.set(Synth.Param.VOLUME, 0, 100, Synth.ChangeType.LINEAR); // 2 second fade out
+// 2 second fade out (100 steps)
+system.set(Synth.Param.VOLUME, 0, 100, Synth.ChangeType.LINEAR);
 ````
 
-By default, the `set()` method alters the first channel. To affect a different channel, add a channel number. Channels are numbered from zero.
+By default, the `set()` method alters the first channel. To affect a different channel add a channel number. Channels are numbered from zero.
 
 ````javascript
-system.set(Synth.Param.VOLUME, 0, 100, Synth.ChangeType.LINEAR, 1); // 2 second fade out on the 2nd channel
+// 2 second fade out on the 2nd channel
+system.set(Synth.Param.VOLUME, 0, 100, Synth.ChangeType.LINEAR, 1);
 ````
 
 `set()` also accepts the special value `-1` in place of a channel number, which applies the change to all channels.
+
+# JavaScript Files
+Filename | Handles
+-|-
+`synth.js` | The synthesizer and its instrument descriptions
+`audioworkletprocessors.js` | (Required by `synth.js`)
+`sequencer.js` | Storing and playing back compositions
+`sampler.js` | Capturing new instruments from the computer's microphone
+`machines/*.js` | Plug-ins which extend the synthesizer
+
+For live play it is sufficient to load `synth.js` (which in turn loads `audioworkletprocessors.js`). 
