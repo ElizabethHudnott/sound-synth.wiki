@@ -24,7 +24,7 @@ We'll now look at:
 # Phrases
 Let's create our first phrase.
 ````javascript
-phraseA = new Sequencer.Phrase('A', 8);
+phraseA = new Sequencer.Phrase('A', 12);
 parameterMap = new Map();
 parameterMap.set(Synth.Param.NOTES, new Synth.Change(Synth.ChangeType.SET, [69]));
 parameterMap.set(Synth.Param.GATE, new Synth.Change(Synth.ChangeType.SET, Synth.Gate.TRIGGER));
@@ -33,7 +33,7 @@ phraseA.rows[2] = parameterMap;
 phraseA.rows[6] = parameterMap;
 ````
 
-Here I'm creating a new phrase, giving it the label `'A'`, and making it eight rows (or lines) long. Then I'm creating a `Map` of parameter changes, exactly like the ones we've previously passed to `setParameters()`. In this case I'm describing playing the note A4. I'm then placing those parameter changes on rows 0, 2 and 6. Currently nothing is scheduled to happen in rows 1, 3, 4, 5 and 7. Here I'm assigning the same map to several rows. This means that if I were to edit the map then I would be editing several lines of our melody simultaneously, which may or might not be what you want to happen. If I had chosen to use a different map each time then it wouldn't be necessary to include the pitch information every time because the default behaviour is to replay whatever note the parameter was last set to.
+Here I'm creating a new phrase, giving it the label `'A'`, and making it twelve rows (or lines) long. Then I'm creating a `Map` of parameter changes, exactly like the ones we've previously passed to `setParameters()`. In this case I'm describing playing the note A4. I'm then placing those parameter changes on rows 0, 2 and 6. Currently nothing is scheduled to happen in rows 1, 3, 4, 5, 7, 8, 9, 10 and 11. Here I'm assigning the same map to several rows. This means that if I were to edit the map then I would be editing several lines of our melody simultaneously, which may or might not be what you want to happen. If I had chosen to use a different map each time then it wouldn't be necessary to include the pitch information every time because the default behaviour is to replay whatever note the parameter was last set to.
 
 Let's add some more notes.
 
@@ -45,8 +45,30 @@ phraseA.rows[4] = parameterMap;
 phraseA.rows[5] = parameterMap;
 ````
 
-We now have a phrase that describes the sequence A, A, B-B, A. Let's play it!
+We now have a phrase that describes the sequence A, A, B-B, A, rest. Let's play it!
 
 ````javascript
 phraseA.play(system);
+````
+
+# Patterns
+So far we've only made use of one sound channel. If we want more than one instrument in our ensemble then we'll want to use a second channel. Actually, using another channel is not always necessary because we still have empty rows in Phrase A that we could add information to, switching back and forth between instruments if needed. But in this case we will use two channels.
+
+To compose for multiple channels (and to generally coordinate multiple phrases) we need to create some patterns.
+
+````javascript
+pattern1 = new Sequencer.Pattern(2, 12);
+pattern1.columns[1] = phraseA;
+song = new Sequencer.Song();
+pattern1.play(system, song);
+````
+
+Here I've created a pattern that has two main columns numbered 1 and 2 and 12 rows. Column 0 is reserved for the *master track*, which we'll cover in the next section. I've placed our Phrase A in Column 1. In order to play our pattern the sequencer needs a `Song` object to provide some contextual information. I'll cover songs in a later section but for now simply initializing an empty song will be sufficient. Column 1 is always played on the system's first channel, Column 2 on the second channel, and so on.
+
+At the moment our pattern sounds exactly the same as the phrase we had before, so let's put a phrase into the second column. For brevity I'm going to reuse the exact same phrase, which is atypical but hopefully suffices in order to depict the general structure. To spice things up a bit I've configured the second channel to start playing the phrase from row "-1". Naturally there is no row numbered -1 so the effect is to delay playing the phrase by one row. So on the second channel Row 0 of Phrase A plays on Row 1 of the pattern while simultaneously Row 1 of Phrase A also plays on Row 1 of the pattern but on the first channel.
+
+````javascript
+pattern1.columns[2] = phraseA;
+pattern1.offsets[2] = -1;
+pattern1.play(system, song);
 ````
