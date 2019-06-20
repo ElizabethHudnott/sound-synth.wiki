@@ -4,7 +4,8 @@ This project is an attempt at doing some sound synthesis and sequencing in the b
 Some sources of inspiration:
 * The Commodore 64 SID chip
 * The original Sound Blaster card
-* Tracker programs on the Amiga and other platforms
+* Tracker programs on the Amiga and other platforms (ProTracker, Famitracker, Renoise...)
+* Ableton Analog
 
 This project isn't an attempt to directly emulate any of these but it will contain aspects inspired by each of them. The new software hopes to become a modern refresh of the tracker concept that specifically targets the capabilities of browsers and the web while maintaining a retro feel that's easily accessible to beginners.
 
@@ -14,6 +15,8 @@ The synthesizer uses Audio Worklets and `cancelAndHoldAtTime()`, both of which a
 A development server is also required because Audio Worklets can't be loaded from file:// URLs.
 
 # Getting Started
+This guide is written from a programming perspective. There's also a test interface available at https://elizabethhudnott.github.io/sound-synth. At the moment the test interface isn't very impressive because its sole purposes are to assist in developing the JavaScript features and to provide a simple demo. Eventually the test interface will be re-engineered into a more professional looking live performance tool and I'll also develop a song composition program. However, the JavaScript interface also stands alone as a separate product that'll hopefully be integrated without an interface for applications like playing background music in games, or with a minimal user interface into things like media players.
+
 1) Load the JavaScript.
 ````html
 <script src="synth.js"></script>
@@ -106,4 +109,4 @@ Filename | Functionality
 `sampler.js` | Capturing new instruments from the computer's microphone
 `machines/*.js` | Plug-ins which extend the synthesizer
 
-For live play it is sufficient to load `synth.js` (which in turn loads `audioworkletprocessors.js`). 
+For live performance it's sufficient to load `synth.js` (which in turn loads `audioworkletprocessors.js`). 
