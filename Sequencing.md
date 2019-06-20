@@ -64,7 +64,7 @@ pattern1.play(system, song);
 ````
 
 Here I've created a pattern that has two main columns numbered 1 and 2 and 12 rows. The default number of rows is 64. 
- Column 0 is reserved for the *master track*, which I'll cover in the next section. I've placed our Phrase A in Column 1. In order to play our pattern the sequencer needs a `Song` object to provide some contextual information. I'll cover songs in a later section but for now simply initializing an empty song will be sufficient. Column 1 is always played on the system's first channel, Column 2 on the second channel, and so on.
+ Column 0 is reserved for the *master track*, which I'll cover in the next section. I've placed our Phrase A in Column 1. In order to play our pattern the sequencer needs a `Song` object to provide some contextual information. I'll cover songs in a later section but for now simply initializing an empty song will be sufficient. Column 1 is always played on the system's first channel, Column 2 on the second channel and so on.
 
 At the moment our pattern sounds exactly the same as the phrase we had before, so let's put a phrase into the second column. For brevity I'm going to reuse the exact same phrase, which is atypical but hopefully suffices in order to depict the general structure. To spice things up a bit I've configured the second channel to start playing the phrase from row "-1". Naturally there is no row numbered -1 so the effect is to delay playing the phrase by one row. So on the second channel Row 0 of Phrase A plays on Row 1 of the pattern while simultaneously Row 1 of Phrase A also plays on Row 1 of the pattern but on the first channel.
 
