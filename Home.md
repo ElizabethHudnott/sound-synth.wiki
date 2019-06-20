@@ -98,7 +98,7 @@ system.set(Synth.Param.VOLUME, 0, 100, Synth.ChangeType.LINEAR, 1);
 `set()` also accepts the special value `-1` in place of a channel number, which applies the change to all channels.
 
 # JavaScript Files
-Filename | Handles
+Filename | Functionality
 -|-
 `synth.js` | The synthesizer and its instrument descriptions
 `audioworkletprocessors.js` | Required by `synth.js`
