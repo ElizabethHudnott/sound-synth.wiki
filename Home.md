@@ -15,7 +15,7 @@ The synthesizer uses Audio Worklets and `cancelAndHoldAtTime()`, both of which a
 A development server is also required because Audio Worklets can't be loaded from file:// URLs.
 
 # Getting Started
-This guide is written from a programming perspective. There's also a test interface available at https://elizabethhudnott.github.io/sound-synth. At the moment the test interface isn't very impressive because its sole purposes are to assist in developing the JavaScript features and to provide a simple demo. Eventually the test interface will be re-engineered into a more professional looking live performance tool and I'll also develop a song composition program. However, the JavaScript interface also stands alone as a separate product that'll hopefully be integrated without an interface for applications like playing background music in games, or with a minimal user interface into things like media players.
+This guide is written from a programming perspective. There's also a test interface available at https://elizabethhudnott.github.io/sound-synth. At the moment the test interface isn't very impressive because its sole purposes are to assist in developing the JavaScript features and to provide a simple demo. Eventually the test interface will be re-engineered into a more professional looking live performance tool and I'll also develop a song composition program. However, the JavaScript interface also stands alone as a separate product that'll hopefully be used without an interface for applications like playing background music in games, or with a minimal user interface into things like media players.
 
 1) Load the JavaScript.
 ````html
