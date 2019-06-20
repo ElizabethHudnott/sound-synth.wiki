@@ -71,3 +71,11 @@ If you want to fade the change in gradually then add a [change type](Change-Type
 ````javascript
 system.set(Synth.Param.VOLUME, 0, 100, Synth.ChangeType.LINEAR); // 2 second fade out
 ````
+
+By default, the `set()` method alters the first channel. To affect a different channel, add a channel number. Channels are numbered from zero.
+
+````javascript
+system.set(Synth.Param.VOLUME, 0, 100, Synth.ChangeType.LINEAR, 1); // 2 second fade out on the 2nd channel
+````
+
+`set()` also accepts the special value `-1` in place of a channel number, which applies the change to all channels.
