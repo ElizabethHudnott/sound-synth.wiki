@@ -1,4 +1,4 @@
-Sound produced by the synthesizer can be captured and turned into an audio file containing sampled sound.
+Sound produced by the synthesizer can be captured and turned into a standard audio file.
 
 # Properties of Synth.System Objects
 ## ondatarecorded
