@@ -23,13 +23,13 @@ myInstrument.loadSampleFromURL(audioContext, startingNote, url);
 
 The `startingNote` parameter allows you to have more than one sample for a single instrument. If `startingNote` equals 69 (for instance) then notes from middle C upwards will use this sample and you can load a second sample that'll be used to play notes lower than Middle C.
 
-`loadSampleFromURL()` returns a promise that resolves to a [`Synth.Resource`](Resources) object with a `Sample` object stored in its `data` property and the URL stored in its `source` property or it rejects with a [`Synth.ResourceLoadError`](Resources). It's useful to keep a reference to the `Sample` object because this can be used to configure a sample loop and to perform some simple waveform editing functions.
+`loadSampleFromURL()` returns a promise that resolves to a [`Synth.Resource`](Resources) object with a `Sample` object stored in its `data` property and the URL stored in its `source` property or else the promise rejects with a [`Synth.ResourceLoadError`](Resources). It's useful to keep a reference to the `Sample` object because this can be used to configure a sample loop and perform some simple waveform editing functions.
 
 # Loading a Sample from a HTML Form (Input Element / File object)
 ````javascript
 myInstrument.loadSampleFromFile(audioContext, startingNote, file)
 ````
-If you have an \<input\> element on your page then an appropriate value to use for the `file` parameter of the `loadSampleFromFile()` method can be obtained by accessing the value of the input element's `.files[0]`.
+If you have an \<input\> element on your page then an appropriate value to use for the `file` parameter of `loadSampleFromFile()` can be obtained by accessing the value of the input element's `.files[0]`.
 
 `loadSampleFromFile()` returns a promise that resolves to a [`Synth.Resource`](Resources) object with a `Sample` object stored in its `data` property and the `File` object stored in its `source` property.
 
@@ -53,7 +53,7 @@ Sampler.ondatarecorded = function (buffer) {
 }
 ````
 
-When recording is complete this function will be invoked. The argument is an [AudioBuffer](https://developer.mozilla.org/en-US/docs/Web/API/AudioBuffer/AudioBuffer), which must be wrapped inside an instance of `Synth.Sample` before it can be added to an instrument.
+When recording is complete then this function will be invoked. The argument is an [AudioBuffer](https://developer.mozilla.org/en-US/docs/Web/API/AudioBuffer/AudioBuffer), which must be wrapped inside an instance of `Synth.Sample` before it can be added to an instrument.
 
 ## Stopping Recording
 ````javascript
@@ -62,14 +62,14 @@ Sampler.stopRecording();
 
 After calling this method the `Sampler.ondatarecorded` function will be invoked asynchronously.
 
-## Letting the User Choose a Recording Device
+## Allowing the User to Choose a Recording Device
 A suitable `HTMLSelectElement` for your GUI can obtained from the `Sampler.devices` property.
 
 ## Checking if The System is Currently Recording
 The `Sampler.recording` property can be used for this.
 
 # Setting the Sampled Note
-In order to reproduce the correct pitch for each note the system needs to know which note was being played on the real instrument when the sample was recorded.
+In order to reproduce the correct pitch for each note, the system needs to know which note was being played on the real instrument when the sample was recorded.
 
 ````javascript
 mySample.sampledNote = midiNoteNumber;
