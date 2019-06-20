@@ -58,7 +58,7 @@ changes.set(Synth.Param.GLISSANDO, new Synth.Change(Synth.ChangeType.SET, 1));
 channel1.setParameters(changes, 1, true);
 ````
 
-The additional argument is needed because these oddball parameters don't describe instantaneous changes but they instead describe how sound changes over the course of a small chunk of time called a "line". The default line time is six steps. So in this case the glissando effect causes the pitch to rise over the course of 6/50ths second.
+This additional argument is needed because these oddball parameters don't describe instantaneous changes but instead they describe how sound changes over the course of a small chunk of time called a "line". The default line time is six steps. So in this case the glissando effect causes the pitch to rise over the course of 6/50ths second.
 
 The last value set for a particular parameter can be read directly from the parameters array.
 
