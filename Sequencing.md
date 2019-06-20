@@ -99,11 +99,27 @@ Let's extend our song by writing another phrase. However, our new phrase will mo
 ````javascript
 phraseB = new Sequencer.Phrase('B', 12);
 parameterMap = new Map();
-song.addPhrase(phraseA);
 parameterMap.set(Synth.Param.PHRASE, new Synth.Change(Synth.ChangeType.SET, 'A'));
 parameterMap.set(Synth.Param.NOTES, new Synth.Change(Synth.ChangeType.SET, [75]));
 phraseB.rows[0] = parameterMap;
+song.addPhrase(phraseA);
 phraseB.play(system, song);
 ````
 
-Here I'm using the `Synth.Param.PHRASE` parameter to insert the contents of Phrase A into Phrase B. Here Phrase A starts playing on Row 0 of Phrase B but equally I could have begun Phrase A on a different row. I also set the note to D#5, overriding how this parameter has been configured in the original phrase.
+Here I'm using the `Synth.Param.PHRASE` parameter to insert the content of Phrase A into Phrase B. Here Phrase A starts playing on Row 0 of Phrase B but equally I could have begun Phrase A on another row of Phrase B. I also set the note to D#5, thus overriding how this parameter has been configured in the original phrase. Where the original phrase had A, A, B-B, A the new phrase has D#, A, B-B, A. I also have to add Phrase A to the pool of phrases (usually shorter phrases) that are available for other phrases (usually longer phrases that form columns) to refer to. Only one level of phrase nesting is supported.
+
+Let's put our new phrase inside a new pattern. For brevity I'll only bother to compose sound for a single column and therefore for a single channel.
+
+````javascript
+pattern2 = new Sequencer.Pattern(1, 12);
+pattern2.columns[1] = phraseB;
+````
+
+# Songs
+We'd quite like to link `pattern1` and `pattern2` together so they can be played one after the other. We specify this relationship using the `patterns` property of our instance of the `Song` class. We can then play the entire song using the `Song` class' `play()` method.
+
+````javascript
+song.patterns[0] = pattern1;
+song.patterns[1] = pattern2;
+song.play(system);
+````
