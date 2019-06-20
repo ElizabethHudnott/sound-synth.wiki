@@ -43,20 +43,20 @@ mySample.swapChannels();
 newSample = mySample.clone();
 ````
 
-## Copy a Section from a Sample
+## Copying a Section from a Sample
 ````javascript
 newSample = mySample.copy(from, to);
 ````
 where `from` and `to` are offsets measured in numbers of individual sampling points.
 
-## "Remove" a Section from a Sample
+## "Removing" a Section from a Sample
 ````javascript
 newSample = mySample.remove(from, to);
 ````
 
 The new sample is a copy of the original sample but with the relevant section removed. The original sample is unaffected. `from` and `to` are measured in individual sampling points.
 
-## "Insert" a New Section into a Sample
+## "Inserting" a New Section into a Sample
 ````javascript
 mySample.insert(otherSample, position).then(function (newSample) {
   ...
