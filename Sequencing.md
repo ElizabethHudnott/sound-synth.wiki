@@ -108,6 +108,8 @@ phraseB.play(system, song);
 
 Here I'm using the `Synth.Param.PHRASE` parameter to insert the content of Phrase A into Phrase B. Here Phrase A starts playing on Row 0 of Phrase B but equally I could have begun Phrase A on another row of Phrase B. I also set the note to D#5, thus overriding how this parameter has been configured in the original phrase. Where the original phrase had A, A, B-B, A the new phrase has D#, A, B-B, A. I also have to add Phrase A to the pool of phrases (usually shorter phrases) that are available for other phrases to refer to (usually by longer phrases informally called "tracks" that are assigned to one or more column locations). Only one level of phrase nesting is supported.
 
+In my example I've subverted the paradigm slightly by using Phrase A both as a track (twice in `pattern1`) and as a nested phrase inside Phrase B. Normally in a tracker program each particular sequence of changes would either be used as a track or as a (nested) phrase, but not both but my JavaScript engine doesn't care.
+
 Let's put our new phrase inside a new pattern. For brevity I'll only bother to compose sound for a single column and therefore for a single channel.
 
 ````javascript
