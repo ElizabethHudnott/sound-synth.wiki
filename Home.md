@@ -43,7 +43,7 @@ changes.set(Synth.Param.Gate, new Synth.Change(Synth.ChangeType.SET, Synth.Gate.
 channel1.setParameters(changes, 0);
 ````
 
-The second argument to the `setParameters()` method determines when the parameter change occurs. It's measured by the number of steps since `system.start()` was called. Each step lasts 1/50th of a second. The timer can be reset to 0 by calling `system.begin()`. The step number can be omitted, in which case the changes are applied at the next time step that falls after the present time. When you have parameter changes scheduled at multiple times then each successive call to `setParameters()` needs to use a monotonically increasing step number (unless `system.begin()` is called).
+The second argument to the `setParameters()` method determines when the parameter change occurs. It's measured by the number of steps since `system.start()` was called. Each step lasts 1/50th of a second. The timer can be reset to 0 by calling `system.begin()`. The step number can be omitted, in which case the changes are applied almost immediately. When you have parameter changes scheduled at multiple times then each successive call to `setParameters()` should use a higher step number than the previous one (unless `system.begin()` is called). I don't officially support scheduling changes out of order.
 
 For more information see the [Parameters](Parameters) and [Change Types](Change-Types) pages.
 
@@ -51,4 +51,23 @@ Should you need to then the last value set for a particular parameter can be rea
 
 ````javascript
 gate = channel1.parameters[Synth.Param.GATE];
+````
+
+## Simplified Syntax
+If you only need to change one parameter at a time then an alternative, simpler syntax is available.
+
+````javascript
+system.set(Synth.Param.GATE, Synth.Gate.TRIGGER);
+````
+If you need a change that doesn't happen immediately then add a delay value, measured in steps.
+
+````javascript
+system.set(Synth.Param.GATE, Synth.Gate.TRIGGER, 100); // 2 second delay
+````
+Note that this parameter specifies the time relative to the current time, whereas `setParameters()` interprets times relative to some Time 0.
+
+If you want to fade the change in gradually then add a [change type](Change-Types).
+
+````javascript
+system.set(Synth.Param.VOLUME, 0, 100, Synth.ChangeType.LINEAR); // 2 second fade out
 ````
