@@ -29,9 +29,7 @@ Value | Begins with Silence | Fades Sound In (AHD) | Fades Sound Out (Release)
 Sound is synthesized mathematically using an oscillator. The oscillator can also regulate the speed of other devices such as the noise generator. Alternatively, a recorded sound can be recreated from a sound sample (WAV, MP3, MP4...).
 
 ## Synth.Param.WAVEFORM
-This parameter determines the shape of the oscillating waveform. Valid values are `Synth.Waveform.PULSE`, `Synth.Waveform.SAWTOOTH`,  `Synth.Waveform.TRIANGLE`, `Synth.Waveform.NOISE` and `Synth.Waveform.POP`. The speed of the noise is proportional to the frequency of the oscillator although the noise waveform itself does not oscillate and neither does the pop.
-
-A combination of values can be added together (e.g. `Synth.Waveform.TRIANGLE + Synth.Waveform.SAWTOOTH`), in which case the binary bits of the individual waveforms are ANDed together.
+This parameter determines the shape of the oscillating waveform. Valid values are `Synth.Wave.SINE`, `Synth.Wave.TRIANGLE`, `Synth.Wave.CUSTOM`, `Synth.Wave.SAWTOOTH` and `Synth.Wave.PULSE`.
 
 ## Synth.Param.PULSE_WIDTH
 This parameter determines the widths of the peaks relative to the troughs when the pulse waveform is selected. Its value is a percentage and it specifies the percentage of time for which the oscillator outputs peaks. Setting the width to 50% creates a square wave.
@@ -168,13 +166,10 @@ To use these effects first requires connecting one channel to another.
 ````javascript
 channel2.connect(channel1);
 ````
-Allows `channel2` to act as a ring modulator for `channel1` and allows `channel1` to hard sync to `channel2` when the relevant parameters are adjusted.
+Allows `channel2` to act as a ring modulator for `channel1` when the `Synth.Param.RING_MOD` parameter of `channel1` is non-zero.
 
 ## Synth.Param.RING_MOD
 This parameter controls how much this channel is effected by ring modulation with a signal coming from another channel. On a scale of 0 (no ring modulation) to 100 (classic ring modulation).
-
-## Synth.Param.SYNC
-The parameter, which has a value of 0 or 1, enables or disables hard sync.
 
 # Sequencing
 
