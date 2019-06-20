@@ -5,9 +5,9 @@ Some methods modify the sample "in place", that is, they overwrite the previous 
 
 Category | Applies To
 -|-
-Modification in place | `amplify()`, `removeOffset()`, `reverse()`
-Returns a new sample | `clone()`, `pingPong()`
-Returns a promise resolving to a new sample | `chord()`
+Modification in place | `amplify()`, `removeOffset()`, `reverse()`, `swapChannels()`
+Returns a new sample | `clone()`, `copy()`, `pingPong()`, `remove()`
+Returns a promise resolving to a new sample | `chord()`, `insert()`, `mix()`
 Returns some other value / Read-Only property | `amplitude`
 Modify buffer directly / Replace buffer | `buffer`
 
@@ -15,7 +15,7 @@ Modify buffer directly / Replace buffer | `buffer`
 ````javascript
 mySample.amplify(gain);
 ````
-If `gain` is greater than 1 then the sample's volume is increased (using a linear scale) and if `gain` is less than 1 then the sample's volume is decreased.
+If `gain` is greater than 1 then the sample's volume is increased (using a linear scale) and if `gain` is less than 1 then the sample's volume is decreased.  `amplify()` modifies the raw sound samples. The playback volume can also be altered without modifying the sample data by setting the `Sample` object's `gain` property.
 
 ## Removing DC Offset
 ````javascript
@@ -33,10 +33,36 @@ To create a new sample that has the sound of the original sample followed by a r
 newSample = mySample.pingPong();
 ````
 
-## Copying a Sample
+## Swapping Left and Right Channels
+````javascript
+mySample.swapChannels();
+````
+
+## Copying a Whole Sample
 ````javascript
 newSample = mySample.clone();
 ````
+
+## Copy a Section from a Sample
+````javascript
+newSample = mySample.copy(from, to);
+````
+where `from` and `to` are offsets measured in numbers of individual sampling points.
+
+## "Remove" a Section from a Sample
+````javascript
+newSample = mySample.remove(from, to);
+````
+
+The new sample is a copy of the original sample but with the relevant section removed. The original sample is unaffected. `from` and `to` are measured in individual sampling points.
+
+## "Insert" a New Section into a Sample
+````javascript
+mySample.insert(otherSample, position).then(function (newSample) {
+  ...
+});
+````
+A new sample is created by combining the original sample and the other sample. The original sample is unaltered. `position` is an offset measured in individual sampling points.
 
 ## Creating Chords
 Because the synthesizer system has a limited number of sound channels, it's useful to be able to mix a sample with pitch shifted versions of itself so that a chord pattern can be played with a single playback instruction.  For example, to create a new sample that plays a C, E, G chord with 0.6 cents/semitone of stretched tuning:
@@ -46,6 +72,14 @@ mySample.chord([60, 64, 67], system.getNotes(0.6)).then(function (newSample) {
 });
 ````
 It's a good idea to normalize the instrument after creating chords to prevent distorted playback.
+
+## Creating a Sample by Mixing Two Samples
+````javascript
+mySample.mix(otherSample, position, loop).then(function (newSample) {
+  ...
+});
+````
+`position` is an offset measured in individual sampling points that determines when `otherSample` should begin playing into the mix. `loop` is `true` or `false` and determines whether or not `otherSample` will loop over until the end of `mySample` is reached.
 
 ## Finding a Sample's Peak Amplitude
 ````javascript
