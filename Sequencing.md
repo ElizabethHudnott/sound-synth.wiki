@@ -63,7 +63,8 @@ song = new Sequencer.Song();
 pattern1.play(system, song);
 ````
 
-Here I've created a pattern that has two main columns numbered 1 and 2 and 12 rows. Column 0 is reserved for the *master track*, which we'll cover in the next section. I've placed our Phrase A in Column 1. In order to play our pattern the sequencer needs a `Song` object to provide some contextual information. I'll cover songs in a later section but for now simply initializing an empty song will be sufficient. Column 1 is always played on the system's first channel, Column 2 on the second channel, and so on.
+Here I've created a pattern that has two main columns numbered 1 and 2 and 12 rows. The default number of rows is 64. 
+ Column 0 is reserved for the *master track*, which I'll cover in the next section. I've placed our Phrase A in Column 1. In order to play our pattern the sequencer needs a `Song` object to provide some contextual information. I'll cover songs in a later section but for now simply initializing an empty song will be sufficient. Column 1 is always played on the system's first channel, Column 2 on the second channel, and so on.
 
 At the moment our pattern sounds exactly the same as the phrase we had before, so let's put a phrase into the second column. For brevity I'm going to reuse the exact same phrase, which is atypical but hopefully suffices in order to depict the general structure. To spice things up a bit I've configured the second channel to start playing the phrase from row "-1". Naturally there is no row numbered -1 so the effect is to delay playing the phrase by one row. So on the second channel Row 0 of Phrase A plays on Row 1 of the pattern while simultaneously Row 1 of Phrase A also plays on Row 1 of the pattern but on the first channel.
 
@@ -76,7 +77,7 @@ pattern1.play(system, song);
 # Master Tracks
 A *master track* is simply a phrase whose parameter settings are applied to all channels that participate in the pattern rather than only being applied to one particular channel. The master track is always placed in Column 0.  Additionally a few parameters can only be set inside a master track, such as `Synth.Param.LOOP_START` and `Synth.Param.LOOPS` which combine to create a loop. These parameters only make sense on the master track because altering which row gets played next necessarily affects the behaviour of every column.
 
-A few tracker programs (such as [LSDJ](https://www.littlesounddj.com)) do permit each column to execute commands independently at different speeds and stuff. However, I've chosen to adopt the more traditional approach where each column executes in lockstep with a clear concept of a current line number.
+A few tracker programs (such as [LSDJ](https://www.littlesounddj.com)) do permit each column to execute commands independently at different speeds and stuff. However, I've chosen to adopt the more traditional approach where each column executes in lockstep with a clear concept of a current line number consistent across every column.
 
 Let's add a master track to our pattern.
 
@@ -91,3 +92,18 @@ masterPhrase.rows[4] = parameterMap;
 pattern1.columns[0] = masterPhrase;
 pattern1.play(system, song);
 ````
+
+# Tracks Containing Phrases (or Nested Phrases)
+Let's extend our song by writing another phrase. However, our new phrase will mostly have the same content as Phrase A but with a few modifications. We have an easy way of expressing exactly that.
+
+````javascript
+phraseB = new Sequencer.Phrase('B', 12);
+parameterMap = new Map();
+song.addPhrase(phraseA);
+parameterMap.set(Synth.Param.PHRASE, new Synth.Change(Synth.ChangeType.SET, 'A'));
+parameterMap.set(Synth.Param.NOTES, new Synth.Change(Synth.ChangeType.SET, [75]));
+phraseB.rows[0] = parameterMap;
+phraseB.play(system, song);
+````
+
+Here I'm using the `Synth.Param.PHRASE` parameter to insert the contents of Phrase A into Phrase B. Here Phrase A starts playing on Row 0 of Phrase B but equally I could have begun Phrase A on a different row. I also set the note to D#5, overriding how this parameter has been configured in the original phrase.
