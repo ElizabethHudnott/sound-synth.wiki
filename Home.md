@@ -101,7 +101,7 @@ system.set(Synth.Param.VOLUME, 0, 100, Synth.ChangeType.LINEAR, 1);
 Filename | Handles
 -|-
 `synth.js` | The synthesizer and its instrument descriptions
-`audioworkletprocessors.js` | (Required by `synth.js`)
+`audioworkletprocessors.js` | Required by `synth.js`
 `sequencer.js` | Storing and playing back compositions
 `sampler.js` | Capturing new instruments from the computer's microphone
 `machines/*.js` | Plug-ins which extend the synthesizer
