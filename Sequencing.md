@@ -1,3 +1,4 @@
+# Concepts
 At present composing a tune requires writing an unwieldy amount of code.  Eventually I'll write both a graphical composition tool and routines for saving tunes as binary files and reloading them, in which case the code on this page will be mostly redundant because the objects will be created automatically by the forthcoming tools. Nonetheless this page should remain informative with respect to explaining the underlying concepts irrespective of the final interface.
 
 I'll start by configuring two channels in a way that'll be useful for our short demo song.
@@ -18,3 +19,33 @@ We'll now look at:
 * *Phrases*, which allow us to describe parameter changes across a range of different points in time, either on a single channel or applied to all channels uniformly.
 * *Patterns*, which allow us to set parameters across a range of different points in time, with *different* parameter settings applied to different channels.
 * *Songs*, which allow us to organize patterns into larger compositions and reuse patterns more than once.
+
+# Phrases
+Let's create our first phrase.
+````javascript
+phraseA = new Sequencer.Phrase('A', 8);
+parameterMap = new Map();
+parameterMap.set(Synth.Param.NOTES, new Synth.Change(Synth.ChangeType.SET, [69]));
+parameterMap.set(Synth.Param.GATE, new Synth.Change(Synth.ChangeType.SET, Synth.Gate.TRIGGER));
+phraseA.rows[0] = parameterMap;
+phraseA.rows[2] = parameterMap;
+phraseA.rows[6] = parameterMap;
+````
+
+Here I'm creating a new phrase, giving it the label `'A'`, and making it eight rows (or lines) long. Then I'm creating a `Map` of parameter changes, exactly like the ones we've previously passed to `setParameters()`. In this case I'm describing playing the note A4. I'm then placing those parameter changes on rows 0, 2 and 6. Currently nothing is scheduled to happen in rows 1, 3, 4, 5 and 7. Here I'm assigning the same map to several rows. This means that if I were to edit the map then I would be editing several lines of our melody simultaneously, which may or might not be what you want to happen. If I had chosen to use a different map each time then it wouldn't be necessary to include the pitch information every time because the default behaviour is to replay whatever note the parameter was last set to.
+
+Let's add some more notes.
+
+````javascript
+parameterMap = new Map();
+parameterMap.set(Synth.Param.NOTES, new Synth.Change(Synth.ChangeType.SET, [71]));
+parameterMap.set(Synth.Param.GATE, new Synth.Change(Synth.ChangeType.SET, Synth.Gate.TRIGGER));
+phraseA.rows[4] = parameterMap;
+phraseA.rows[5] = parameterMap;
+````
+
+We now have a phrase that describes the sequence A, A, B-B, A. Let's play it!
+
+````javascript
+phraseA.play(system);
+````
