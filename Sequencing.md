@@ -16,7 +16,7 @@ So far we have used:
 * `setParameters()` to set several parameters simultaneously at one instant in time on one channel.
 
 We'll now look at:
-* *Phrases*, which allow us to describe parameter changes across a range of different points in time, either on a single channel or applied to all channels uniformly.
+* *Phrases*, which allow us to describe parameter changes across a range of different points in time, either on a single channel or (in the case of a *master track*) applied to all channels uniformly.
 * *Tracks*, which are just relatively long phrases, although they do support an additional feature which enables shorter phrases to be embedded inside a track.
 * *Patterns*, which allow us to set parameters across a range of different points in time, with *different* parameter settings applied to different channels. A pattern basically describes which tracks will get played on which channels.
 * *Songs*, which allow us to organize patterns into larger compositions and to reuse patterns more than once.
