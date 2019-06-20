@@ -1,6 +1,6 @@
 The system uses several different measurements of time, which can be confusing if you've never used a tracker program before.
 
-# Step
+# Steps
 A step is always 1/50th second.
 
 # Line Time
