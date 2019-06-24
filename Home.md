@@ -100,6 +100,8 @@ system.set(Synth.Param.VOLUME, 0, 100, Synth.ChangeType.LINEAR, 1);
 
 `set()` also accepts the special value `-1` in place of a channel number, which applies the change to all channels.
 
+[Macros](Macros) are another way to make repetitive code more compact.
+
 # JavaScript Files
 Filename | Functionality
 -|-
