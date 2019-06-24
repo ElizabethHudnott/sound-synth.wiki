@@ -8,7 +8,7 @@ First we create an empty macro.
 waveformMacro = new Synth.Macro();
 ````
 
-Our formula for the `MIN_WAVEFORM` parameter will be the identity function. When our new macro parameter is set to 0 then `MIN_WAVEFORM` will be set to 0, and when our macro is set to 1 then `MIN_WAVEFORM` will be set to 1, etc.
+Our formula for the `MIN_WAVEFORM` parameter will be the identity function. When our new macro parameter is set to 0 then `MIN_WAVEFORM` will be set to 0, when our macro is set to 1 then `MIN_WAVEFORM` will be set to 1, etc.
 
 ````javascript
 waveformMacro.set(Synth.Param.MIN_WAVEFORM, Synth.MacroFunction.ID);
@@ -17,7 +17,7 @@ waveformMacro.set(Synth.Param.MIN_WAVEFORM, Synth.MacroFunction.ID);
 Now we need to write a formula for the `MAX_WAVEFORM`parameter.
 
 ````javascript
-waveformMacro.set(Synth.Param.MAX_WAVEFORM, new Synth.MacroFunction(1, 1, 2, 1));
+waveformMacro.set(Synth.Param.MAX_WAVEFORM, new Synth.MacroFunction(1, 5, 6, 1));
 ````
 
 The first argument to the `Synth.MacroFunction` constructor tells us that when the macro parameter is set to 0 then `MAX_WAVEFORM` will be set to 1. The second and third arguments indicate that when the macro parameter is set to 1 then `MAX_WAVEFORM` will be set to 2. The final argument indicates that the formula used to interpolate values for `MAX_WAVFORM` for other input values. In this case it'll be a straight line between (0, 1) and (1, 2) and it'll also extrapolated beyond (1, 2). If the final argument was 2 then a quadratic curve would be used, and so on for any positive power (even non-integer ones). If the final argument were -2 then a quadratic curve would be used. The difference between positive and negative values is that the curve is concave with respect to the x-axis when the curviness parameter is greater than +1 and convex when the curviness parameter is less than -1. A curviness value of 0.5 will use a square root curve (convex). The interval -1 ≤ *curviness* ≤ 0 is particularly confusing.
