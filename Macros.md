@@ -26,7 +26,7 @@ We can now use our macro in a similar way to how we'd change any other parameter
 
 ````javascript
 changes = new Map();
-changes.set(Synth.Param.MACRO, new Synth.MacroChange(Synth.ChangeType.SET, waveformMacro, 3));
+changes.set(Synth.Param.MACRO, new Synth.MacroChange(Synth.ChangeType.SET, waveformMacro, Synth.Wave.SAWTOOTH));
 changes.set(Synth.Param.GATE, new Synth.Change(Synth.ChangeType.SET, Synth.Gate.TRIGGER));
 channel1.setParameters(changes);
 ````
