@@ -24,7 +24,7 @@ The first argument to the `Synth.MacroFunction` constructor tells us that when t
 
 If the final argument were -2 then a quadratic curve would also be used. The difference between positive and negative values is that the curve is concave with respect to the x-axis when the curviness parameter is greater than +1 and convex when the curviness parameter is less than -1. A curviness value of 0.5 will use a square root curve (convex). The interval -1 ≤ *curviness* ≤ 0 is particularly confusing.
 
-We can now use our macro in a similar way to how we'd change any other parameter. Lets play a note using a combination of sawtooth and pulse waves.
+We can now use our macro in a similar way to how we'd change any other parameter. Lets play a note using a combination of sawtooth and pulse waves. Note that `Synth.Wave.SAWTOOTH` is simply a more descriptive way of writing `3` and `Synth.Wave.PULSE` is a more descriptive way of writing `4`.
 
 ````javascript
 changes = new Map();
@@ -33,7 +33,7 @@ changes.set(Synth.Param.GATE, new Synth.Change(Synth.ChangeType.SET, Synth.Gate.
 channel1.setParameters(changes);
 ````
 
-Note the use of array syntax.  This allows us to adjust more than one macro at once.
+We can reuse the mathematical relationship established by the macro as many times as we wish simply by repeating these four lines and supplying another value in place `Synth.Wave.SAWTOOTH`. Note the use of array syntax.  This allows us to adjust more than one macro at once.
 
 There's also a simplified syntax, though it's more limited.
 
