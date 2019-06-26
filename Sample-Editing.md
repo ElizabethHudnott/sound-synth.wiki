@@ -8,7 +8,7 @@ Category | Applies To
 Modification in place | `amplify()`, `removeOffset()`, `reverse()`, `swapChannels()`
 Returns a new sample | `clone()`, `copy()`, `pingPong()`, `remove()`
 Returns a promise resolving to a new sample | `chord()`, `insert()`, `mix()`
-Returns some other value / Read-Only property | `amplitude`
+Returns some other value / Read-Only property | `amplitude`, `findZero()`
 Modify buffer directly / Replace buffer | `buffer`
 
 ## Increasing or Decreasing a Sample's Volume
@@ -85,6 +85,13 @@ mySample.mix(otherSample, position, loop).then(function (newSample) {
 ````javascript
 sampleAmplitude = mySample.amplitude;
 ````
+
+## Finding Whereabouts a Sample's Waveform Crosses the Zero Line
+````javascript
+minValuePosition = mySample.findZero(nearbyPosition, channelNumber, direction);
+````
+
+Where `direction` equals either `Synth.Direction.UP` or `Synth.Direction.DOWN`. This is useful for finding good positions to start and end a loop at to avoid creating a loud clicking sound each time the loop repeats.
 
 # Methods & Properties of Synth.SampledInstrument Objects
 ## Reversing All of an Instrument's Samples
