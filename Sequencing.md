@@ -102,7 +102,7 @@ parameterMap = new Map();
 parameterMap.set(Synth.Param.PHRASE, new Synth.Change(Synth.ChangeType.SET, 'A'));
 parameterMap.set(Synth.Param.NOTES, new Synth.Change(Synth.ChangeType.SET, [75]));
 phraseB.rows[0] = parameterMap;
-song.addPhrase(phraseA);
+song.addOrReplacePhrase(phraseA);
 phraseB.play(system, song);
 ````
 
