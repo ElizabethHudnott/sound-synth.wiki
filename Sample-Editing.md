@@ -5,7 +5,7 @@ Some methods modify the sample "in place", that is, they overwrite the previous 
 
 Category | Applies To
 -|-
-Modification in place | `amplify()`, `removeOffset()`, `reverse()`, `swapChannels()`
+Modification in place | `amplify()`, `removeOffset()`, `reverse()`, `separateStereo()`
 Returns a new sample | `clone()`, `copy()`, `pingPong()`, `remove()`
 Returns a promise resolving to a new sample | `chord()`, `insert()`, `mix()`
 Returns some other value / Read-Only property | `amplitude`, `findZero()`
@@ -33,9 +33,21 @@ To create a new sample that has the sound of the original sample followed by a r
 newSample = mySample.pingPong();
 ````
 
+## Widening or Narrowing the Stereo Image
+Half as wide:
+````javascript
+mySample.separateStereo(0.5);
+````
+
+Twice as wide:
+````javascript
+mySample.separateStereo(2);
+````
+Values that are too large will cause clipping.
+
 ## Swapping Left and Right Channels
 ````javascript
-mySample.swapChannels();
+mySample.separateStereo(-1);
 ````
 
 ## Copying a Whole Sample
