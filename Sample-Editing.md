@@ -88,10 +88,10 @@ sampleAmplitude = mySample.amplitude;
 
 ## Finding Whereabouts a Sample's Waveform Crosses the Zero Line
 ````javascript
-minValuePosition = mySample.findZero(nearbyPosition, channelNumber, direction);
+minValuePosition = mySample.findZero(nearbyPosition, channelNumber);
 ````
 
-Where `direction` equals either `Synth.Direction.UP` or `Synth.Direction.DOWN`. This is useful for finding good positions to start and end a loop at to avoid creating a loud clicking sound each time the loop repeats.
+This is useful for finding good positions to start and end a loop at to avoid creating a loud clicking sound each time the loop repeats.
 
 # Methods & Properties of Synth.SampledInstrument Objects
 ## Reversing All of an Instrument's Samples
