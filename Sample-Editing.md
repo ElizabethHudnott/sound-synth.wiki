@@ -8,7 +8,7 @@ Category | Applies To
 Modification in place | `amplify()`, `normalize()`, `removeOffset()`, `reverse()`, `separateStereo()`
 Returns a new sample | `clone()`, `copy()`, `mixToMono()`, `pingPong()`, `remove()`
 Returns a promise resolving to a new sample | `chord()`, `insert()`, `mix()`
-Returns some other value / Read-Only property | `amplitude`, `findZero()`
+Returns some other value | `amplitude()`, `findZero()`
 Modify buffer directly / Replace buffer | `buffer`
 
 ## Increasing or Decreasing a Sample's Volume
@@ -32,6 +32,12 @@ To create a new sample that has the sound of the original sample followed by a r
 ````javascript
 newSample = mySample.pingPong();
 ````
+
+## Reversing Part of a Sample
+````javascript
+mySample.reverse(from, to);
+````
+where `from` and `to` are offsets measured in numbers of individual sampling points.
 
 ## Widening or Narrowing the Stereo Image
 Half as wide:
@@ -59,14 +65,14 @@ newSample = mySample.clone();
 ````javascript
 newSample = mySample.copy(from, to);
 ````
-where `from` and `to` are offsets measured in numbers of individual sampling points.
+`from` and `to` are measured in sample points.
 
 ## "Removing" a Section from a Sample
 ````javascript
 newSample = mySample.remove(from, to);
 ````
 
-The new sample is a copy of the original sample but with the relevant section removed. The original sample is unaffected. `from` and `to` are measured in individual sampling points.
+The new sample is a copy of the original sample but with the relevant section removed. The original sample is unaffected. `from` and `to` are measured in sample points.
 
 ## "Inserting" a New Section into a Sample
 ````javascript
@@ -74,7 +80,7 @@ mySample.insert(otherSample, position).then(function (newSample) {
   ...
 });
 ````
-A new sample is created by combining the original sample and the other sample. The original sample is unaltered. `position` is an offset measured in individual sampling points.
+A new sample is created by combining the original sample and the other sample. The original sample is unaltered. `position` is measured in sample points.
 
 ## Creating Chords
 Because the synthesizer system has a limited number of sound channels, it's useful to be able to mix a sample with pitch shifted versions of itself so that a chord pattern can be played with a single playback instruction.  For example, to create a new sample that plays a chord with 0.6 cents/semitone of stretched tuning:
@@ -91,12 +97,17 @@ mySample.mix(otherSample, position, loop).then(function (newSample) {
   ...
 });
 ````
-`position` is an offset measured in individual sampling points that determines when `otherSample` should begin playing into the mix. `loop` is `true` or `false` and determines whether or not `otherSample` will loop over until the end of `mySample` is reached.
+`position` is measured in sample points and determines when `otherSample` should begin playing into the mix. `loop` is `true` or `false` and determines whether or not `otherSample` will loop over until the end of `mySample` is reached.
 
 ## Finding a Sample's Peak Amplitude
 ````javascript
-sampleAmplitude = mySample.amplitude;
+peakAmplitude = mySample.amplitude();
 ````
+## Finding the Maximum Amplitude During Part of a Sample
+````javascript
+peakAmplitude = mySample.amplitude(from, to);
+````
+`from` and `to` are measured in sample points.
 
 ## Finding Whereabouts a Sample's Waveform Crosses the Zero Line
 ````javascript
@@ -120,4 +131,4 @@ myInstrument.pingPong();
 ````javascript
 myInstrument.normalize();
 ````
-The instrument's samples will be amplified so that the peak amplitude (across all samples) becomes 1.
+The instrument's samples will be amplified so that the peak amplitude (across all samples) becomes 1. It's a good idea to call `removeOffset()` first before normalizing.
