@@ -5,8 +5,8 @@ Some methods modify the sample "in place", that is, they overwrite the previous 
 
 Category | Applies To
 -|-
-Modification in place | `amplify()`, `removeOffset()`, `reverse()`, `separateStereo()`
-Returns a new sample | `clone()`, `copy()`, `pingPong()`, `remove()`
+Modification in place | `amplify()`, `normalize()`, `removeOffset()`, `reverse()`, `separateStereo()`
+Returns a new sample | `clone()`, `copy()`, `mixToMono()`, `pingPong()`, `remove()`
 Returns a promise resolving to a new sample | `chord()`, `insert()`, `mix()`
 Returns some other value / Read-Only property | `amplitude`, `findZero()`
 Modify buffer directly / Replace buffer | `buffer`
@@ -77,13 +77,13 @@ mySample.insert(otherSample, position).then(function (newSample) {
 A new sample is created by combining the original sample and the other sample. The original sample is unaltered. `position` is an offset measured in individual sampling points.
 
 ## Creating Chords
-Because the synthesizer system has a limited number of sound channels, it's useful to be able to mix a sample with pitch shifted versions of itself so that a chord pattern can be played with a single playback instruction.  For example, to create a new sample that plays a C, E, G chord with 0.6 cents/semitone of stretched tuning:
+Because the synthesizer system has a limited number of sound channels, it's useful to be able to mix a sample with pitch shifted versions of itself so that a chord pattern can be played with a single playback instruction.  For example, to create a new sample that plays a chord with 0.6 cents/semitone of stretched tuning:
 ````javascript
-mySample.chord([60, 64, 67], system.getNotes(0.6)).then(function (newSample) {
+mySample.chord([1, 5, 8], system.getNotes(0.6)).then(function (newSample) {
   ...
 });
 ````
-It's a good idea to normalize the instrument after creating chords to prevent distorted playback.
+This creates chords with a bass note, a second note four semitones higher than the bass note, and a third note seven semitones higher than the bass note. It's a good idea to normalize the instrument after creating chords to prevent distorted playback.
 
 ## Creating a Sample by Mixing Two Samples
 ````javascript
@@ -100,10 +100,9 @@ sampleAmplitude = mySample.amplitude;
 
 ## Finding Whereabouts a Sample's Waveform Crosses the Zero Line
 ````javascript
-minValuePosition = mySample.findZero(nearbyPosition, channelNumber);
+nearestMinimum = mySample.findZero(targetPosition, channelNumber);
 ````
-
-This is useful for finding good positions to start and end a loop at to avoid creating a loud clicking sound each time the loop repeats.
+This finds the closest position to `targetPosition` where the sample waveform crosses the x-axis. The position that it computes may come before or after the original target. This method is useful for finding good positions to start and end a loop at to avoid creating a loud clicking sound each time the loop repeats.
 
 # Methods & Properties of Synth.SampledInstrument Objects
 ## Reversing All of an Instrument's Samples
