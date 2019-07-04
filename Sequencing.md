@@ -77,7 +77,7 @@ pattern1.play(system, song);
 # Master Tracks
 A *master track* is simply a phrase whose parameter settings are applied to all channels that participate in the pattern rather than only being applied to one particular channel. The master track is always placed in Column 0.  Additionally a few parameters can only be set inside a master track, such as `Synth.Param.LOOP_START` and `Synth.Param.LOOPS`, which combine to create a loop. These parameters only make sense on the master track because altering which row gets played next necessarily affects the behaviour of every column.
 
-A few tracker programs (such as [LSDJ](https://www.littlesounddj.com)) do permit each column to execute commands independently at different speeds. However, I've chosen to adopt the more traditional approach where each column executes in lockstep with a clear concept of a current line number consistent across every column.
+A few tracker programs (such as [LSDJ](https://www.littlesounddj.com)) do permit each column to execute commands independently at different speeds and with differing loop configurations and so forth. However, I've chosen to adopt the more traditional approach where each column executes in lockstep with a clear concept of a current line number consistent across every column.
 
 Let's add a master track to our pattern.
 
