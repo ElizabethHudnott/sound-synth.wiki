@@ -173,8 +173,5 @@ This parameter controls how much this channel is effected by ring modulation wit
 
 # Sequencing
 
-## Synth.Param.LOOP_START
-Setting this parameter marks the starting point of a loop.  The value the parameter is set to isn't important and if you wish you can use `Synth.Change.MARK` instead of creating a new instance of the `Synth.Change` class. Loops only work when the parameter changes are executed inside a `Pattern` and the loop parameters must be set in the pattern's master column.
-
-## Synth.Param.LOOPS
-This parameter causes the sequencer to repeat a piece of the current pattern between a previous row where the `Synth.Param.LOOP_START` parameter was set (or the beginning if it wasn't set) and the current row.  The value of the parameter determines the number of repetitions.
+## Synth.Param.LOOP
+Setting this parameter to zero marks the starting point for a loop. Setting the parameter to a non-zero value causes the sequencer to repeat the part of the current pattern between where the parameter was set to zero and where it was set to the non-zero value. For example, setting `Synth.Param.LOOP` to 3 will play a section three times. If no starting point for a loop was previously set then the repetition will begin from the start of the current pattern. Loops only work when the `Synth.Param.LOOP` parameter is changed from inside a the master track of a pattern.
