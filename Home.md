@@ -5,7 +5,7 @@ Some sources of inspiration:
 * The Commodore 64 SID chip
 * The original Sound Blaster card
 * Tracker programs on the Amiga and other platforms (ProTracker, Famitracker, Renoise...)
-* Ableton Analog
+* Ableton Analog (the structure but without the physics modelling)
 
 This project isn't an attempt to directly emulate any of these but it will contain aspects inspired by each of them. The new software hopes to become a modern refresh of the tracker concept that specifically targets the capabilities of browsers and the web while maintaining a retro feel that's easily accessible to beginners.
 
