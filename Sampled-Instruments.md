@@ -53,7 +53,7 @@ Sampler.ondatarecorded = function (buffer) {
 }
 ````
 
-When recording is complete then this function will be invoked. The argument is an [AudioBuffer](https://developer.mozilla.org/en-US/docs/Web/API/AudioBuffer/AudioBuffer), which must be wrapped inside an instance of `Synth.Sample` before it can be added to an instrument.
+When recording is complete then this function will be invoked. The argument is an [`AudioBuffer`](https://developer.mozilla.org/en-US/docs/Web/API/AudioBuffer/AudioBuffer), which must be wrapped inside an instance of `Synth.Sample` before it can be added to an instrument.
 
 ## Stopping Recording
 ````javascript
@@ -63,7 +63,7 @@ Sampler.stopRecording();
 After calling this method the `Sampler.ondatarecorded` function will be invoked asynchronously.
 
 ## Allowing the User to Choose a Recording Device
-A suitable `HTMLSelectElement` for your GUI can obtained from the `Sampler.devices` property.
+A `HTMLSelectElement` for your GUI can obtained from the `Sampler.devices` property.
 
 ## Checking if The System is Currently Recording
 The `Sampler.recording` property can be used for this.
