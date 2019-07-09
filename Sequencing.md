@@ -51,6 +51,21 @@ We now have a phrase that describes the sequence A, A, B-B, A, rest. Let's play 
 phraseA.play(system);
 ````
 
+## Shorthand Syntax
+A shorthand syntax can be used to notate short tunes in JavaScript a little more compactly. Phrase A could have been written as:
+
+````javascript
+phraseA = Phrase.fromObject({
+  0: [Synth.Param.NOTES, [69], Synth.Param.GATE, Synth.Gate.TRIGGER],
+  2: [Synth.Param.NOTES, [69], Synth.Param.GATE, Synth.Gate.TRIGGER],
+  4: [Synth.Param.NOTES, [71], Synth.Param.GATE, Synth.Gate.TRIGGER],
+  5: [Synth.Param.NOTES, [71], Synth.Param.GATE, Synth.Gate.TRIGGER],
+  6: [Synth.Param.NOTES, [69], Synth.Param.GATE, Synth.Gate.TRIGGER],
+  length: 12
+});
+````
+All changes expressed using `Phrase.fromObject()` use `Synth.ChangeType.SET`. The name of the new phrase is called `'Untitled'`. This can be changed by altering the `name` property of the returned phrase.
+
 # Patterns
 So far we've only made use of one sound channel. If we want more than one instrument in our ensemble then we'll want to use a second channel. Actually, using another channel is not always necessary because we still have empty rows in Phrase A that we could add information to, switching back and forth between instruments if needed. But in this case we will use two channels.
 
