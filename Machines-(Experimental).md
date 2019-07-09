@@ -62,3 +62,37 @@ class ChebyshevMachine extends Machine {
 The `ODD`, `EVEN` and `SLOPE` parameters change aspects of the sound that are also modelled by other parameters. For instance, the `ODD` parameter lets us increase or decrease the magnitudes of all of the odd harmonics with a single parameter change rather than having to alter the first, third, fifth, seventh and ninth harmonics separately.
 
 To model our *f(x)* function we have to provide our `WaveShaperNode` with the values of *f(x)* at a number of equally spaced values of *x* between -1 and 1. The Web Audio API will infer a waveshaping graph by performing linear interpolation between these points. We'll need to generate a few hundred points to get a good approximation to the real *f(x)* curve. The `ChebyshevMachine.Param.ACCURACY` parameter will let the user of our machine change the number sample points used so they can trade off increased accuracy versus quicker recalculation of the waveshaping graph when a parameter's changed.
+
+````javascript
+constructor(audioContext) {
+	// Call the superclass constructor, passing it initial values for each of the machine's parameters.
+	super([
+		1,	// Amount of 1st harmonic. Default to no distortion.
+		0,	// Amount of 2nd harmonic. Default to no distortion.
+		0,	// Amount of 3rd harmonic. Default to no distortion.
+		0,	// Amount of 4th harmonic. Default to no distortion.
+		0,	// Amount of 5th harmonic. Default to no distortion.
+		0,	// Amount of 6th harmonic. Default to no distortion.
+		0,	// Amount of 7th harmonic. Default to no distortion.
+		0,	// Amount of 8th harmonic. Default to no distortion.
+		0,	// Amount of 9th harmonic. Default to no distortion.
+		0,	// Amount of 10th harmonic. Default to no distortion.
+		1,	// Don't modify odd harmonic weightings.
+		1,	// Don't modify even harmonic weightings.
+		1,	// No slope. Don't modify harmonic weightings.
+		0,	// No drive
+		0,	// No offset
+		23,	// Default accuracy (280 points)
+	]);
+
+	// Here we create the machine's internal components using the Web Audio API.
+	// In this case we just need a single a WaveShaperNode.
+	const shaper = audioContext.createWaveShaper();
+	this.shaper = shaper;
+
+	// Connecting a node to this machine will connect that node to each of these internal destinations.
+	this.inputs = [shaper];
+	// Connecting this machine to an external destination will connect each of these internal nodes to the external destination.
+	this.outputs = [shaper];
+}
+````
