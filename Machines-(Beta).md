@@ -49,10 +49,14 @@ class ChebyshevMachine extends Machine {
 		'SLOPE',	// Higher harmonics are reduced when this parameter is less than one.
 		'DRIVE',	// Non-negative number. Zero is no distortion.
 		'OFFSET',	// Amount of offset to add as a proportion of the amount of drive.
-		'ACCURACY',	// An integer from 0 (least accurate) to 31 (most accurate)
+		'ACCURACY',	// Affects the number of linear segments in the waveshaping graph
 	]);
 
 	...
 
 }
 ````
+
+The `ODD`, `EVEN` and `SLOPE` parameters change aspects of the sound that are also modelled by other parameters. For instance, the `ODD` parameter lets us increase or decrease the magnitudes of all of the odd harmonics with a single parameter change rather than having to alter the first, third, fifth, seventh and ninth harmonics separately.
+
+To model our *f(x)* function we have to provide our `WaveShaperNode` object with the values of *f(x)* at a number of equally spaced values of *x* between -1 and 1. The Web Audio API will infer a waveshaping graph by performing linear interpolation between those points. We'll need to generate a few hundred points to get a good approximation to the real *f(x)* curve. The `ChebyshevMachine.Param.ACCURACY` parameter will let the user of our machine change the number sample points used so they can trade off increased accuracy versus quicker recalculation of waveshaping graph.
