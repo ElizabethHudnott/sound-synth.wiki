@@ -33,7 +33,7 @@ The code for steps 3–5 should be placed inside your callback function to ensur
 3) Add one or more sound channels.
 
 ````javascript
-let channel1 = new Synth.SubtractiveSynthChannel(system);
+let channel1 = new Synth.Channel(system);
 ````
 
 4) Start the system going.
