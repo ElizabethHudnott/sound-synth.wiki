@@ -16,3 +16,43 @@ To create a machine we need to do three things.
 I built the Chebyshev machine because I wanted something that would both be suitable as a simple example to explain the general machines concept but also practical and a genuinely useful audio component rather than a contrived example. There's also a [blank template](https://github.com/ElizabethHudnott/sound-synth/blob/master/machines/blank-template.js) that doesn't do anything except provide the code outline that every machine needs.
 
 The [`ChebyshevMachine`](https://github.com/ElizabethHudnott/sound-synth/blob/master/machines/chebyshev.js) uses a Web Audio component called a [`WaveShaperNode`](https://developer.mozilla.org/en-US/docs/Web/API/WaveShaperNode). Imagine a graph of a simple waveform with time on the x-axis and amplitude values between -1 and 1 on the y-axis. A waveshaper node uses a graph with values between -1 and 1 on the x-axis *and* values between -1 and 1 on the y-axis. At any instant in time the waveshaper looks at our input waveform's amplitude, finds the same value on the x-axis of the waveshaping graph and reads off the matching value from the y-axis of the waveshaping graph and places that value into the output waveform.  Thus, if our waveshaping graph is a straight line between (-1,-1) and (1,1) then the output signal will be the same as the input, but if you have a waveshaping graph with a curve then you can create some interesting distortion effects.
+
+The Chebyshev polynomials of the first kind (the kind we're concerned with) are defined by:
+
+*T₁(x) = x*
+
+*T₂(x) = 2x² - 1*
+
+*Tₙ(x) = 2xTₙ₋₁(x) - Tₙ₋₂(x)*
+
+If we were to configure a `WaveShaperNode` to model *T₂* then the output waveform would have twice the frequency of the input waveform. Now consider:
+
+*f(x) = w₁T₁(x) + w₂T₂(x) + ... + * w₁₀T₁₀(x)*
+
+By changing these weightings we can generate an output waveform that contains any mixture of the first ten harmonics of the input waveform. This gives us a rich library of sounds we can generate even when the input signal is a simple waveform like a sine wave. One feature the different possible weightings share though is that a smooth input waveform will generate a smooth output waveform. Therefore I've also incorporated a simple overdrive and hard limiting effect into `ChebyshevMachine` that'll square off the top and/or bottom of the output waveform if you want to.
+
+````javascript
+class ChebyshevMachine extends Machine {
+	static Param = Synth.enumFromArray([
+		'HARMONIC_1',	// Weighting of T1(x)
+		'HARMONIC_2',	// Weighting of T2(x)
+		'HARMONIC_3',	// Weighting of T3(x)
+		'HARMONIC_4',	// Weighting of T4(x)
+		'HARMONIC_5',	// Weighting of T5(x)
+		'HARMONIC_6',	// Weighting of T6(x)
+		'HARMONIC_7',	// Weighting of T7(x)
+		'HARMONIC_8',	// Weighting of T8(x)
+		'HARMONIC_9',	// Weighting of T9(x)
+		'HARMONIC_10',	// Weighting of T10(x)
+		'ODD',		// Odd harmonics are multiplied by this amount
+		'EVEN',		// Even harmonics are multiplied by this amount
+		'SLOPE',	// Higher harmonics are reduced when this parameter is less than one.
+		'DRIVE',	// Non-negative number. Zero is no distortion.
+		'OFFSET',	// Amount of offset to add as a proportion of the amount of drive.
+		'ACCURACY',	// An integer from 0 (least accurate) to 31 (most accurate)
+	]);
+
+	...
+
+}
+````
