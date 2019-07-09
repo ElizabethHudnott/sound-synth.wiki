@@ -64,7 +64,7 @@ phraseA = Phrase.fromObject({
   length: 12
 });
 ````
-All changes expressed using `Phrase.fromObject()` use `Synth.ChangeType.SET`. The name of the new phrase is called `'Untitled'`. This can be changed by altering the `name` property of the returned phrase.
+All changes expressed using `Phrase.fromObject()` use `Synth.ChangeType.SET`. The name of the new phrase is called `'Untitled'`. This can be changed by assigning to the `name` property of the returned phrase.
 
 # Patterns
 So far we've only made use of one sound channel. If we want more than one instrument in our ensemble then we'll want to use a second channel. Actually, using another channel is not always necessary because we still have empty rows in Phrase A that we could add information to, switching back and forth between instruments if needed. But in this case we will use two channels.
@@ -107,6 +107,13 @@ masterPhrase.rows[4] = parameterMap;
 pattern1.columns[0] = masterPhrase;
 pattern1.play(system, song);
 ````
+
+# Shorthand Pattern Syntax
+We could have created our pattern and inserted the phrases into it simultaneously.
+````javascript
+pattern1 = Pattern.fromArgs(masterPhrase, phraseA, phraseA, -1);
+````
+Here we specify the phrases to place in each column and optionally follow each one with a starting offset.
 
 # Tracks Containing Phrases (Also Known as Nested Phrases)
 Let's extend our song by writing another phrase. However, our new phrase will mostly have the same content as Phrase A but with a few modifications. We have an easy way of expressing exactly that.
