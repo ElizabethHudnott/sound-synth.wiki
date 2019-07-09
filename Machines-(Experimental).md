@@ -87,7 +87,7 @@ constructor(audioContext) {
 	]);
 
 	// Here we create the machine's internal components using the Web Audio API.
-	// In this case we just need a single a WaveShaperNode.
+	// In this case we just need a single WaveShaperNode.
 	const shaper = audioContext.createWaveShaper();
 	this.shaper = shaper;
 
