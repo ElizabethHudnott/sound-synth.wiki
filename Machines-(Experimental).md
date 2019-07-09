@@ -65,7 +65,8 @@ To model our *f(x)* function we have to provide our `WaveShaperNode` with the va
 
 ````javascript
 constructor(audioContext) {
-	// Call the superclass constructor, passing it initial values for each of the machine's parameters.
+	// Call the superclass constructor, passing it initial values for each of the
+	// machine's parameters.
 	super([
 		1,	// Amount of 1st harmonic. Default to no distortion.
 		0,	// Amount of 2nd harmonic. Default to no distortion.
@@ -90,9 +91,12 @@ constructor(audioContext) {
 	const shaper = audioContext.createWaveShaper();
 	this.shaper = shaper;
 
-	// Connecting a node to this machine will connect that node to each of these internal destinations.
+	// Connecting a node to this machine will connect that node to each of these
+	// internal destinations.
 	this.inputs = [shaper];
-	// Connecting this machine to an external destination will connect each of these internal nodes to the external destination.
+
+	// Connecting this machine to an external destination will connect each of these
+	// internal nodes to the external destination.
 	this.outputs = [shaper];
 }
 ````
