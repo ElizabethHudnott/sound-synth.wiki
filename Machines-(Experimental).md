@@ -9,7 +9,7 @@ The main feature of the Web Audio API is that everything is created by linking t
 
 To create a machine we need to do three things.
 1. Create one or more Web Audio nodes and wire them together.
-1. Take the graph inside a `Channel` object and break apart two connected nodes and rewire the output of one to become the input to our machine and the output of our machine to become the new input to the other node.
+1. Take the Web Audio graph created inside a `Channel` object and break apart two connected nodes and rewire the output of one to become the input to our machine and take the output of our machine and connect it as a new input into the other node.
 1. Give our machine a `setParameters()` method that'll be called by the channel's own `setParameters()` method when our machine's parameters need to changed.
 
 # Understanding the ChebyshevMachine Example
