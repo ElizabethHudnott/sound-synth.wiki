@@ -3,7 +3,7 @@ Machines are a way of adding new capabilities to the synthesizer. To create and 
 1. How to use the Web Audio API. (See [documentation](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API) and [tutorials](https://www.html5rocks.com/en/tutorials/webaudio/intro))
 1. The names of the internal components of a `Channel` object and how they're wired together.
 
-The second requirement is a problem from a software maintainability point of view. I haven't finished developing the software yet and can't guarantee that nothing will change, so machines are a bit of an experimental feature.
+The second requirement is a problem from a software maintainability point of view. I haven't finished developing the software yet and I can't guarantee that nothing will change, so machines are a bit of an experimental feature.
 
 The main feature of the Web Audio API is that everything is created by linking together nodes. An audio signal flows into a typical node (imagine a wire plugged into an analogue effects unit) and the node does some processing and spits out the processed audio signal. Like the built-in synthesizer components, our machines can have parameters which are adjusted using a standardized interface, either in real-time or using the sequencer.
 
