@@ -19,7 +19,7 @@ Similar to `Synth.ChangeType.SET` when used on its own but instead of setting th
 Similar to `Synth.ChangeType.DELTA` but instead of addition this one *multiplies* the parameter's current value by the one specified in the `Change` object.
 
 # Synth.ChangeType.NONE
-This describes a "change" that is not really a change at all but actually an instruction to disregard some other change! It's used when a phrase wants to disregard a change described inside one of its nested phrases. See the [sequencing page](Sequencing) for more information about phrases. Use the constant `Synth.Change.NONE` when you need to use this change type.
+This describes a "change" that is not really a change at all but is actually an instruction to disregard some other change! It's used when a phrase wants to disregard a change described inside one of its nested phrases. See the [sequencing page](Sequencing) for more information about phrases. Use the constant `Synth.Change.NONE` when you need to use this change type.
 
 # Combinations
 `Synth.ChangeType.DELTA` and `Synth.ChangeType.MULTIPLY` can be combined with `Synth.ChangeType.LINEAR` and `Synth.ChangeType.EXPONENTIAL`. For example, `Synth.ChangeType.DELTA + Synth.ChangeType.LINEAR`.
