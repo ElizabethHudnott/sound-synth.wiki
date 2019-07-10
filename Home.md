@@ -108,6 +108,7 @@ Filename | Functionality
 `synth.js` | The synthesizer and its instrument descriptions
 `audioworkletprocessors.js` | Required by `synth.js`
 `sequencer.js` | Storing and playing back compositions
+`midi.js` | Performing, recording or editing using MIDI input from an external device or via [WebMidiLink](https://www.g200kg.com/en/docs/webmidilink/index.html)
 `sampler.js` | Capturing new instruments from the computer's microphone
 `machines/*.js` | Plug-ins which extend the synthesizer
 
