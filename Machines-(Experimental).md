@@ -103,4 +103,72 @@ constructor(audioContext) {
 
 For the Chebyshev machine we only need one Web Audio node, the `WaveShaperNode` instance. The `inputs` property tells the superclass that connecting a signal source into the machine means connecting it as an input to the waveshaper node and the `outputs` property means the machine's outgoing connections are outputs from the waveshaper. You can connect multiple input signals into the machine but the signals will just be summed together to create one combined input signal. Similarly, you can have several outgoing connections but the signals sent to each one will be identical and if there is more than one item in the `outputs` array then the actual output signal will be the combined sum of each of the individual 'output' signals. At present machines can't distinguish between multiple inputs in a way that would permit them to process different inputs in different ways and they can't generate multiple output signals in a way that would allow external code to distinguish them separately. Although these restrictions might limit the possibilities for creating useful machines I also want to keep the API simple.
 
+The final thing we need to complete our machine is some code to make it respond to parameter change instructions.
+
+````javascript
+setParameters(changes, time, callbacks) {
+	const Parameter = ChebyshevMachine.Param;	// Parameter names
+	const parameters = this.parameters;		// Parameter values
+	const me = this; // For referring to inside callbacks.
+	let dirtyCurve = false;
+
+	for (let change of changes) {
+
+		if (change.machine !== this) {
+			continue;
+		}
+
+		const parameterNumber = change.parameterNumber;
+
+		if (parameterNumber === Parameter.ACCURACY) {
+			// Ensure this parameter has an integer value between in the right range
+			let value = Math.round(parameters[parameterNumber]);
+			if (value < 0) {
+				value = 0;
+			} else if (value > 31) {
+				value = 31;
+			}
+			parameters[Parameter.ACCURACY] = value;
+		}
+
+		if (parameterNumber >= 0 && parameterNumber <= Parameter.ACCURACY) {
+			dirtyCurve = true;
+		} else {
+			console.error(this.constructor.name + ': An unknown parameter name was used.');
+		}
+	}
+
+	if (dirtyCurve) {
+		/* Compute the weightings.
+		   Here we use the values of the HARMONIC_1..HARMONIC_10 parameters but also
+		   account for the ODD, EVEN and SLOPE parameters, for example by multiplying
+		   the values of HARMONIC_1, HARMONIC_3... HARMONIC_9 by the value of ODD.
+		 */
+
+		 ... // (math omitted)
+
+		// Compute the weighted sum of the polynomials
+		const step = factors[parameters[Parameter.ACCURACY]];
+		const length = arrayLength / step;
+		const curve = new Float32Array(length);
+		for (let i = 0; i < length; i++) {
+			const index = i * step;
+			let value = 0;
+			for (let j = 0; j < numCoefficients; j++) {
+				value += coefficients[j] * chebyshevPolynomials[j][index];
+			}
+			curve[i] = value;
+		}
+
+		// Normalize the curve and apply drive.
+
+		... // (more omitted math)
+
+		// Schedule the new curve to take effect (in the future if need be).
+		callbacks.push(function () {
+			me.shaper.curve = curve;
+		});
+	}
+}
+````
  
