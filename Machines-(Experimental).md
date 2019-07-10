@@ -139,7 +139,7 @@ setParameters(changes, time, callbacks) {
 	}
 
 	if (dirtyCurve) {
-		/* Compute the weightings.
+		/* Compute the weightings w₁, w₂.. w₁₀.
 		   Here we use the values of the HARMONIC_1..HARMONIC_10 parameters but also
 		   account for the ODD, EVEN and SLOPE parameters, for example by multiplying
 		   the values of HARMONIC_1, HARMONIC_3... HARMONIC_9 by the value of ODD.
