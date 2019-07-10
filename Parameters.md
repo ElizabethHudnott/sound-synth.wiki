@@ -48,7 +48,7 @@ Varying the pitch is discussed in a separate section about sound frequency.
 
 # Amplitude Envelope
 ## Synth.Param.VELOCITY
-This parameter describes the velocity at which the present note was created as a percentage of the loudest possible sound. The whole AHDSR envelope is scaled by this amount.
+This parameter describes the velocity at which the present note was created as a number between 1 and 127, where 127 represents the loudest possible sound. The whole AHDSR envelope is scaled by this amount.
 
 ## Synth.Param.ATTACK
 This parameter describes the instrument's attack time in milliseconds.
