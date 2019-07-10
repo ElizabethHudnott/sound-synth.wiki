@@ -8,7 +8,7 @@ The second requirement is a problem from a software maintainability point of vie
 The main feature of the Web Audio API is that everything is created by linking together nodes. An audio signal flows into a typical node (imagine a wire plugged into an analogue effects unit) and the node does some processing and spits out the processed audio signal. Like the built-in synthesizer components, our machines can have parameters which are adjusted using a standardized interface, either in real-time or using the sequencer.
 
 To create a machine we need to do three things.
-1. Create one or more Web Audio nodes and wire them together.
+1. Create one or more Web Audio nodes and wire them together ready to do some audio processing inside our machine.
 1. Take the Web Audio graph created inside a `Channel` object and break apart two connected nodes and rewire the output of one to become the input to our machine and take the output of our machine and connect it as a new input into the other node.
 1. Give our machine a `setParameters()` method that'll be called by the channel's own `setParameters()` method when our machine's parameters need to changed.
 
