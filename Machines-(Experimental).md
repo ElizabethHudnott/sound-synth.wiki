@@ -12,7 +12,7 @@ To create a machine we need to do three things.
 1. Take the graph inside a `Channel` object and break apart two connected nodes and rewire the output of one to become the input to our machine and the output of our machine to become the new input to the other node.
 1. Give our machine a `setParameters()` method that'll be called by the channel's own `setParameters()` method when our machine's parameters need to changed.
 
-# The ChebyshevMachine Example
+# Understanding the ChebyshevMachine Example
 I built the Chebyshev machine because I wanted something suitable as an example to explain the machines concept but also practical and genuinely useful as an audio component because I didn't want this tutorial to use a contrived example. There's also a [blank template](https://github.com/ElizabethHudnott/sound-synth/blob/master/machines/blank-template.js) that doesn't do anything except provide the code outline that every machine needs.
 
 [`ChebyshevMachine`](https://github.com/ElizabethHudnott/sound-synth/blob/master/machines/chebyshev.js) uses a Web Audio component called a [`WaveShaperNode`](https://developer.mozilla.org/en-US/docs/Web/API/WaveShaperNode). Imagine a graph of a simple waveform with time on the x-axis and amplitude values between -1 and 1 on the y-axis. A waveshaper node uses a graph with values between -1 and 1 on the x-axis *and* values between -1 and 1 on the y-axis. At any instant in time the waveshaper looks at our input waveform's amplitude, finds the same value on the x-axis of the waveshaping graph and reads off the matching value from the y-axis of the waveshaping graph and places that value into the output waveform.  Thus, if our waveshaping graph is a straight line between (-1,-1) and (1,1) then the output signal will be the same as the input, but if you have a waveshaping graph with a curve then you can create some interesting distortion effects.
@@ -32,6 +32,8 @@ Now consider:
 *f(x) = w₁T₁(x) + w₂T₂(x) + ... + * w₁₀T₁₀(x)*
 
 By changing these weightings we can generate an output waveform that contains any mixture of the first ten harmonics of the input waveform. This gives us a rich library of sounds we can generate even when the input signal is a simple waveform like a sine wave. A feature the different possible weightings share though is that a smooth input waveform will generate a smooth output waveform. Therefore I've also incorporated a simple overdrive and hard limiting effect into `ChebyshevMachine` that'll square off the top and/or bottom of the output waveform if you want to.
+
+Here's a list of all of the parameters of `ChebyshevMachine`.
 
 ````javascript
 class ChebyshevMachine extends Machine {
@@ -62,6 +64,9 @@ class ChebyshevMachine extends Machine {
 The `ODD`, `EVEN` and `SLOPE` parameters change aspects of the sound that are also modelled by other parameters. For instance, the `ODD` parameter lets us increase or decrease the magnitudes of all of the odd harmonics with a single parameter change rather than having to alter the first, third, fifth, seventh and ninth harmonics separately.
 
 To model our *f(x)* function we have to provide our `WaveShaperNode` with the values of *f(x)* at a number of equally spaced values of *x* between -1 and 1. The Web Audio API will infer a waveshaping graph by performing linear interpolation between these points. We'll need to generate a few hundred points to get a good approximation to the real *f(x)* curve. The `ChebyshevMachine.Param.ACCURACY` parameter lets the user of our machine change the number sample points used so that they can trade off increased accuracy versus quicker recalculation of the waveshaping graph when a parameter is changed.
+
+# Creating ChebyshevMachine
+This section will delve into the details of how I wrote the `ChebyshevMachine` class.
 
 ````javascript
 constructor(audioContext) {
