@@ -103,7 +103,7 @@ constructor(audioContext) {
 
 For the Chebyshev machine we only need one Web Audio node, the `WaveShaperNode` instance. The `inputs` property tells the superclass that connecting a signal source into the machine means connecting it as an input to the waveshaper node and the `outputs` property means the machine's outgoing connections are outputs from the waveshaper. You can connect multiple input signals into the machine but the signals will just be summed together to create one combined input signal. Similarly, you can have several outgoing connections but the signals sent to each one will be identical and if there is more than one item in the `outputs` array then the actual output signal will be the combined sum of each of the individual 'output' signals. At present machines can't distinguish between multiple inputs in a way that would permit them to process different inputs in different ways and they can't generate multiple output signals in a way that would allow external code to distinguish them separately. Although these restrictions might limit the possibilities for creating useful machines I also want to keep the API simple.
 
-The final thing we need to complete our machine is some code to make it respond to parameter change instructions.
+The final item we need to complete our machine is some code to make it respond to parameter change instructions.
 
 ````javascript
 setParameters(changes, time, callbacks) {
