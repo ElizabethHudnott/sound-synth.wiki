@@ -11,7 +11,7 @@ Basic Value | Meaning
 
 When sampled instruments are used the meanings attached to these values are a bit different.  In this case the value of `Synth.Param.RELEASE` is ignored and the sound stops playing when the end of sound sample is reached (or when the note is stopped using `Synth.Gate.CUT`).
 
-There are three further values. `Synth.Gate.MULTI_TRIGGER` and `Synth.Gate.REOPEN` are similar to `Synth.Gate.TRIGGER` and `Synth.Gate.OPEN` respectively. The difference is that `Synth.Gate.OPEN` and `Synth.Gate.TRIGGER` always fade up from silence even when there was other sound already playing, whereas `Synth.Gate.MULTI_TRIGGER` and `Synth.Gate.REOPEN` fade up (if necessary) from whatever value the volume happens to already be at.  Our final value, `Synth.Gate.MULTI_TRIGGERABLE`, isn't a valid value in itself but it can be added to either `Synth.Gate.OPEN` or `Synth.Gate.TRIGGER` to produce `Synth.Gate.REOPEN` or `Synth.Gate.MULTI_TRIGGER`.
+There are three further values. `Synth.Gate.LEGATO_TRIGGER` and `Synth.Gate.REOPEN` are similar to `Synth.Gate.TRIGGER` and `Synth.Gate.OPEN` respectively. The difference is that `Synth.Gate.OPEN` and `Synth.Gate.TRIGGER` always fade up from silence even when there was other sound already playing, whereas `Synth.Gate.LEGATO_TRIGGER` and `Synth.Gate.REOPEN` fade up (if necessary) from whatever value the volume happens to already be at.  Our final value, `Synth.Gate.LEGATO`, isn't a valid value in itself but it can be added to either `Synth.Gate.OPEN` or `Synth.Gate.TRIGGER` to produce `Synth.Gate.REOPEN` or `Synth.Gate.LEGATO_TRIGGER`.
 
 The relationship between these different options and the stages of the AHDSR envelope (Attack, Hold, Decay, Sustain, Release) is shown below.
 
@@ -22,8 +22,8 @@ Value | Begins with Silence | Fades Sound In (AHD) | Fades Sound Out (Release)
 `Synth.Gate.TRIGGER`           | Yes | Yes | Yes
 `Synth.Gate.CUT`               | Yes | No  | No
 `Synth.Gate.REOPEN`            | No  | Yes | No
-`Synth.Gate.MULTI_TRIGGER`     | No  | Yes | Yes
-`Synth.Gate.MULTI_TRIGGERABLE` | No  | Yes | Depends which value you add to it
+`Synth.Gate.LEGATO_TRIGGER`    | No  | Yes | Yes
+`Synth.Gate.LEGATO`            | No  | Yes | Depends which value you add to it
 
 # Sound Generation
 Sound is synthesized mathematically using an oscillator. The oscillator can also regulate the speed of other devices such as the noise generator. Alternatively, a recorded sound can be recreated from a sound sample (WAV, MP3, MP4...).
@@ -56,7 +56,7 @@ This parameter describes the instrument's attack time in milliseconds.
 ## Synth.Param.ATTACK_CURVE
 This parameter describes the shape of the envelope during the attack stage. A value of 0.5 produces an almost linear shape (though not quite linear). A value of 3 produces a good (inverted) exponential curve. A value of 5 produces a more pronounced exponential curve, and so on.
 
-Note that low values for the attack curve don't work well with `Synth.Gate.MULTI_TRIGGER` or `Synth.Gate.REOPEN`. A low value with one of these modes causes the attack stage to overrun its allotted time and overlap with the hold stage. In a worst case scenario (with a short hold time) a nasty pop sound can be heard.
+Note that low values for the attack curve don't work well with `Synth.Gate.LEGATO_TRIGGER` or `Synth.Gate.REOPEN`. A low value with one of these modes causes the attack stage to overrun its allotted time and overlap with the hold stage. In a worst case scenario (with a short hold time) a nasty pop sound can be heard.
 
 ## Synth.Param.HOLD
 This parameter provides the hold time in milliseconds.
@@ -77,7 +77,7 @@ This parameter describes the release time in milliseconds.
 This parameter describes the shape of the envelope during the release stage. Again, options are limited to `ChangeType.LINEAR` and `ChangeType.EXPONENTIAL`.
 
 ## Synth.Param.DURATION
-This parameter describes the amount of time in milliseconds between the onset of a note and the beginning of its release phase when using the `Synth.Gate.TRIGGER` or `Synth.Gate.MULTI_TRIGGER` settings. The duration parameter is ignored when using sampled instruments. Zero, meaning "auto", can be used as a special value to indicate that the real duration should be calculated as the sum of the lengths of the attack, hold and decay stages (i.e. no sustain time is used). An alternative method of controlling a note's duration is to schedule two separate parameter changes, one that sets the `Synth.Param.GATE` parameter to `Synth.Gate.OPEN` and another that sets it to `Synth.Gate.CLOSED`.
+This parameter describes the amount of time in milliseconds between the onset of a note and the beginning of its release phase when using the `Synth.Gate.TRIGGER` or `Synth.Gate.LEGATO_TRIGGER` settings. The duration parameter is ignored when using sampled instruments. Zero, meaning "auto", can be used as a special value to indicate that the real duration should be calculated as the sum of the lengths of the attack, hold and decay stages (i.e. no sustain time is used). An alternative method of controlling a note's duration is to schedule two separate parameter changes, one that sets the `Synth.Param.GATE` parameter to `Synth.Gate.OPEN` and another that sets it to `Synth.Gate.CLOSED`.
 
 # Frequency
 ## Synth.Param.FREQUENCY
