@@ -61,7 +61,7 @@ class ChebyshevMachine extends Machine {
 
 The `ODD`, `EVEN` and `SLOPE` parameters change aspects of the sound that are also modelled by other parameters. For instance, the `ODD` parameter lets us increase or decrease the magnitudes of all of the odd harmonics with a single parameter change rather than having to alter the first, third, fifth, seventh and ninth harmonics separately.
 
-To model our *f(x)* function we have to provide our `WaveShaperNode` with the values of *f(x)* at a number of equally spaced values of *x* between -1 and 1. The Web Audio API will infer a waveshaping graph by performing linear interpolation between these points. We'll need to generate a few hundred points to get a good approximation to the real *f(x)* curve. The `ChebyshevMachine.Param.ACCURACY` parameter will let the user of our machine change the number sample points used so they can trade off increased accuracy versus quicker recalculation of the waveshaping graph when a parameter is changed.
+To model our *f(x)* function we have to provide our `WaveShaperNode` with the values of *f(x)* at a number of equally spaced values of *x* between -1 and 1. The Web Audio API will infer a waveshaping graph by performing linear interpolation between these points. We'll need to generate a few hundred points to get a good approximation to the real *f(x)* curve. The `ChebyshevMachine.Param.ACCURACY` parameter lets the user of our machine change the number sample points used so that they can trade off increased accuracy versus quicker recalculation of the waveshaping graph when a parameter is changed.
 
 ````javascript
 constructor(audioContext) {
