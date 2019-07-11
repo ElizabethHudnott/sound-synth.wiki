@@ -36,7 +36,7 @@ If you have an \<input\> element on your page then an appropriate value to use f
 # Recording a Sample using the Computer's Microphone
 ## Begin Recording
 ````javascript
-Sampler.requestPermission(constraints)
+Sampler.requestAccess(constraints)
 .then(function () {
 	Sampler.startRecording();
 });
