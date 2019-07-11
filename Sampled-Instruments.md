@@ -29,7 +29,7 @@ The `startingNote` parameter allows you to have more than one sample for a singl
 ````javascript
 myInstrument.loadSampleFromFile(audioContext, startingNote, file)
 ````
-If you have an \<input\> element on your page then an appropriate value to use for the `file` parameter of `loadSampleFromFile()` can be obtained by accessing the value of the input element's `.files[0]`.
+If you have an `<input>` element with `type="file"` on your page then an appropriate value to use for the `file` parameter of `loadSampleFromFile()` can be obtained by accessing the value of the input element's `.files[0]`.
 
 `loadSampleFromFile()` returns a promise that resolves to a [`Synth.Resource`](Resources) object with a `Sample` object stored in its `data` property and the `File` object stored in its `source` property.
 
