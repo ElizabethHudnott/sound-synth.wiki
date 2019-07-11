@@ -112,4 +112,4 @@ Filename | Functionality
 `sampler.js` | Capturing new instruments from the computer's microphone
 `machines/*.js` | Plug-ins which extend the synthesizer
 
-For live performance it's sufficient to load `synth.js` (which in turn loads `audioworkletprocessors.js`). 
+For live performance it's sufficient to load `synth.js` (which in turn loads `audioworkletprocessors.js`) and `midi.js`. 
