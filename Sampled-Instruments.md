@@ -63,7 +63,7 @@ Sampler.stopRecording();
 After calling this method the `Sampler.ondatarecorded` function will be invoked asynchronously.
 
 ## Allowing the User to Choose a Recording Device
-A `HTMLSelectElement` for your GUI can obtained from the `Sampler.devices` property.
+A `HTMLSelectElement` for your GUI can be obtained from the `Sampler.devices` property.
 
 ## Checking if The System is Currently Recording
 The `Sampler.recording` property can be used for this.
