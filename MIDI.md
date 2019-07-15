@@ -78,7 +78,7 @@ port.fromChannel[0] = 0;
 port.toChannel[0] = 1;
 ````
 
-If a MIDI channel's "from channel" is undefined then MIDI messages arriving on that channel are ignored. If a MIDI channel's "to channel" is undefined then it behaves as if its "to channel" was set to the same value as its "from channel". In the initial configuration the only MIDI channel mapped to a synthesizer channel is MIDI Channel 1, which has a "from channel" value of 0.
+If a MIDI channel's "from channel" is undefined then MIDI messages arriving on that channel are ignored. If a MIDI channel's "to channel" is undefined then it behaves as if its "to channel" were set to the same value as its "from channel". In the initial configuration the only MIDI channel mapped to a synthesizer channel is MIDI Channel 1, which has a "from channel" value of 0.
 
 # Releasing MIDI Resources
 ## Releasing Resources for a Particular Port
