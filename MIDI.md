@@ -56,7 +56,7 @@ A MIDI keyboard permits multiple keys pressed down simultaneously. There are two
 
 In arpeggio mode the MIDI channel plays notes on a single synthesizer channel. If multiple keys are pressed down then the pitch switches rapidly between the different notes.
 
-In polyphonic mode the MIDI channel is allotted one or more synthesizer channels, although to actually be polyphonic requires allocating more than one channel. Each note is played on a different synthesizer channel. If there more keys pressed down than the number of allotted synthesizer channels then a *last down* priority scheme is used. For example, if a MIDI channel is allocated two synthesizer channels and three keys are held down then the notes corresponding to the key pressed down most recently and the penultimate key press are both played and the note corresponding to key pressed down earliest is silenced but possibly only temporarily. If the last key or the penultimate key are released then there will be two keys pressed down and two synthesizer channels available, so the note that was silenced will start playing again (without retriggering). Polyphonic mode is the default mode.
+In polyphonic mode the MIDI channel is allotted one or more synthesizer channels, although to actually be polyphonic requires allocating more than one channel. Each note is played on a different synthesizer channel. If there more keys pressed down than the number of allotted synthesizer channels then a *last down* priority scheme is used. For example, if a MIDI channel is allocated two synthesizer channels and three keys are held down then the notes corresponding to the key pressed down most recently and the penultimate keypress are both played and the note corresponding to key pressed down earliest is silenced but possibly only temporarily. If the last key or the penultimate key are released then there will be two keys pressed down and two synthesizer channels available, so the note that was silenced will start playing again. Polyphonic mode is the default mode.
 
 A single MIDI port can have up to sixteen MIDI channels. Conventionally user interfaces label them as 1 through 16 but as programmers we number them 0 to 15 in our code.
 
@@ -69,6 +69,12 @@ port.enableArpeggio(channelNumber, true);
 ````javascript
 port.enableArpeggio(channelNumber, false);
 ````
+
+## Control Whether or Not a Revived Note Includes Retriggering
+````javascript
+port.retrigger[channelNumber] = true;
+````
+The channel number refers to the MIDI channel number. The default is not to retrigger revived notes.
 
 # Mapping MIDI Channels to Synthesizer Channels
 Each MIDI channel is mapped to zero or more synthesizer channels using the `fromChannel` and `toChannel` array properties of the MIDI port object.
