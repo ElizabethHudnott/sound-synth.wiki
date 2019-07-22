@@ -70,7 +70,7 @@ port.enableArpeggio(channelNumber, true);
 port.enableArpeggio(channelNumber, false);
 ````
 
-## Control Whether or Not a Revived Note Includes Retriggering
+## Control Whether Reviving a Note Includes Retriggering
 ````javascript
 port.retrigger[channelNumber] = true;
 ````
@@ -86,6 +86,17 @@ port.toChannel[0] = 1;
 
 If a MIDI channel's "from channel" is undefined then MIDI messages arriving on that channel are ignored. If a MIDI channel's "to channel" is undefined then it behaves as if its "to channel" were set to the same value as its "from channel". In the initial configuration the only MIDI channel mapped to a synthesizer channel is MIDI Channel 1, which has a "from channel" value of 0.
 
+# Configuring the Gate Used for Note On Messages
+````javascript
+port.gate[midiChannel] = Synth.Gate.TRIGGER;
+````
+The default gate is `Synth.Gate.OPEN`.
+
+# Stopping All Sound Started by MIDI
+````javascript
+port.allSoundOff();
+````
+
 # Releasing MIDI Resources
 ## Releasing Resources for a Particular Port
 ````javascript
@@ -98,3 +109,35 @@ The promise resolves to the port itself.
 Midi.close();
 ````
 In addition to closing every port this also deletes the ports' configuration data (except for WebMidiLink) and stops the system reacting to new ports being connected to the computer until `Midi.open()` is called again.
+
+# Simulated Ports
+You may wish to use the last note priority scheme for own purposes, for example if you're using the computer keyboard to input notes or if you're processing a `.mid` file.
+
+## Create a Simulated Port
+````javascript
+myPort = new Midi.MidiPort(name);
+````
+
+## Add a synthinput Event Listener
+Add an event listener just as you would for a real MIDI port.
+
+## Adding a Simulated Port to the Port Selector UI
+````javascript
+Midi.addPort(id, myPort);
+````
+This step is optional.
+
+## Send Simulated MIDI Messages
+````javascript
+// Send a Note On message for middle C, maximum velocity on MIDI Channel 1
+bytes = [0x90, 60, 127];
+timestamp = performance.now();
+myPort.parseAndDispatch(bytes, timestamp);
+````
+
+The web site of the [MIDI Association](https://www.midi.org/specifications/item/table-1-summary-of-midi-message) has more information about MIDI message encoding.
+
+## Removing a Simulated Port from the Port Selector UI
+````javascript
+Midi.removePort(myPort);
+````
