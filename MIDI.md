@@ -92,6 +92,20 @@ port.gate[midiChannel] = Synth.Gate.TRIGGER;
 ````
 The default gate is `Synth.Gate.OPEN`.
 
+# Controlling the Glide
+By default notes only glide smoothly from one pitch to another (slur) when one note is revived while another is turned off. Turning on new notes causes an immediately change in pitch. This is called legato mode. If you also want new notes to glide then simply turn legato mode off.
+
+````javascript
+port.legato[midiChannel] = false;
+````
+
+You can also control the way the pitch glides.
+````javascript
+port.glide[midiChannel] = Synth.ChangeType.LINEAR;
+````
+
+The default method is `Synth.ChangeType.EXPONENTIAL`. Using `Synth.ChangeType.SET` will disable the glide feature entirely.
+
 # Stopping All Sound Started by MIDI
 ````javascript
 port.allSoundOff();
