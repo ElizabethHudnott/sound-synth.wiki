@@ -42,3 +42,5 @@ system.setMacro(macro, value, delay, changeType, channelNumber);
 ````
 
 As with the regular `set()` method, the delay, change type and channel number parameters are all optional.
+
+Macro calculations are performed before [automation](Automations) calculations.
