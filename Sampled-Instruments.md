@@ -1,5 +1,5 @@
 # Structure of a Sampled Instrument
-The notes of a sampled instrument are created from one or more sound samples (WAV, MP3, MP4...). More than one sample is sometimes needed in order to realistically recreate a complex real world instrument. The mechanism can also be usefully abused to play samples originating from two entirely different instruments using the left and right hands on different parts of the keyboard.
+The notes of a sampled instrument are created from one or more sound samples (WAV, MP3, MP4...). More than one sample is needed in order to realistically recreate many real world instruments. The same mechanism can also be usefully abused to play samples originating from two entirely different instruments using the left and right hands on different parts of the keyboard.
 
 # Creating a Sampled Instrument
 1) Create an instance of the `SampledInstrument` class. This will act as a container for storing the samples and some common parameters.
@@ -21,9 +21,9 @@ system.instruments[0] = myInstrument;
 myInstrument.loadSampleFromURL(audioContext, startingNote, url);
 ````
 
-The `startingNote` parameter allows you to have more than one sample for a single instrument. If `startingNote` equals 69 (for instance) then notes from middle C upwards will use this sample and you can load a second sample that'll be used to play notes lower than Middle C.
+The `startingNote` parameter allows you to have more than one sample for a single instrument. If `startingNote` equals 69 (for instance) then notes from middle C upwards will use this sample and then you can load a second sample that'll be used to play notes lower than Middle C.
 
-`loadSampleFromURL()` returns a promise that resolves to a [`Synth.Resource`](Resources) object with a `Sample` object stored in its `data` property and the URL stored in its `source` property or else the promise rejects with a [`Synth.ResourceLoadError`](Resources). It's useful to keep a reference to the `Sample` object because this can be used to configure a sample loop and perform some simple waveform editing functions.
+`loadSampleFromURL()` returns a promise that resolves to a [`Synth.Resource`](Resources) object with a `Sample` object stored in its `data` property and the URL stored in its `source` property or else the promise rejects with a [`Synth.ResourceLoadError`](Resources). The `Sample` object can be used to configure a sample loop and perform some simple [waveform editing functions](Sample-Editing).
 
 # Loading a Sample from a HTML Form (Input Element / File object)
 ````javascript
@@ -68,11 +68,21 @@ A `HTMLSelectElement` for your GUI can be obtained from the `Sampler.devices` pr
 ## Checking if The System is Currently Recording
 The `Sampler.recording` property can be used for this.
 
+# Obtaining an Array of an Instrument's Samples or Starting Notes
+These are accessible from the instrument's `samples` and `startingNotes` properties respectively. However, **the `startingNotes` array should not be modified directly and the length of the `samples` array should not be changed directly.**
+
 # Setting the Sampled Note
 In order to reproduce the correct pitch for each note, the system needs to know which note was being played on the real instrument when the sample was recorded.
 
 ````javascript
-mySample.sampledNote = midiNoteNumber;
+myInstrument.setSampledNote(sampleNumber, midiNoteNumber);
+````
+
+Samples are numbered in ascending order of their starting notes. Use `myInstrument.samples.indexOf(mySample)` to find a sample's number.
+
+# Changing the Starting Note
+````javascript
+myInstrument.setStartingNote(sampleNumber, midiNoteNumber);
 ````
 
 # Changing the Beginning or End of the Looped Portion
@@ -81,15 +91,10 @@ mySample.loopStart = offset1;
 mySample.loopEnd = offset2;
 ````
 
-# Obtaining an Array of an Instrument's Samples or Starting Notes
-These are accessible from the instrument's `samples` and `startingNotes` properties respectively. However, **the `startingNotes` array should not be modified directly and the length of the `samples` array should not be changed directly.**
-
 # Removing Samples from an Instrument
 ````javascript
-myInstrument.removeSample(index);
+myInstrument.removeSample(sampleNumber);
 ````
-
-`index` refers to the position of the sample within the instrument's `samples` array.
 
 # Removing an Instrument from the Instrument Bank
 ````javascript
@@ -105,7 +110,7 @@ When trying to decode a sample, the system will attempt the following methods.
 # Parameters of a Sound Channel
 Parameter | Function
 -|-
-`Synth.Param.INSTRUMENT` | Selects which sampled instrument to use by referring to its instrument number plus one. (Value 0 is always reserved for a synthesized instrument.)
+`Synth.Param.INSTRUMENT` | Selects which instrument to use by referring to its instrument number plus one. (Value 0 is always reserved for a synthesized instrument.)
 `Synth.Param.OFFSET` | Allows sample playback starting from a position other than the beginning of the sample. In seconds.
 `Synth.Param.GATE` | Set to `Synth.Gate.TRIGGER` or `Synth.Gate.RETRIGGER` to start a sample playing once; `Synth.Gate.OPEN` or `Synth.Gate.REOPEN` to play the sample looped; `Synth.Gate.CLOSED` to stop looping; or `Synth.Gate.CUT` to stop playback immediately.
 `Synth.Param.ATTACK`, `Synth.Param.ATTACK_CURVE`, `Synth.Param.HOLD`, `Synth.Param.DECAY`, `Synth.Param.DECAY_SHAPE` `Synth.Param.SUSTAIN`, `Synth.Param.RELEASE`, `Synth.Param.RELEASE_SHAPE` | These parameters don't have any effect when using sampled sounds. The only AHDSR parameters which affect sampled sound playback are `Synth.Param.VELOCITY` and `Synth.Param.DURATION`.
