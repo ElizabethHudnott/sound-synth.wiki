@@ -6,6 +6,7 @@ Some sources of inspiration:
 * The original Sound Blaster card
 * Tracker programs on the Amiga and other platforms (ProTracker, Famitracker, Renoise...)
 * Ableton Analog (the structure but without the physics modelling)
+* Step sequencers and piano roll
 
 This project isn't an attempt to directly emulate any of these but it will contain aspects inspired by each of them. The new software hopes to become a modern refresh of the tracker concept that specifically targets the capabilities of browsers and the web while maintaining a retro feel that's easily accessible to beginners.
 
@@ -100,7 +101,7 @@ system.set(Synth.Param.VOLUME, 0, 100, Synth.ChangeType.LINEAR, 1);
 
 `set()` also accepts the special value `-1` in place of a channel number, which applies the change to all channels.
 
-[Macros](Macros) are another way to make repetitive code more compact.
+[Macros](Macros) and [Automations](Automations) are other ways to make repetitive code more compact.
 
 # JavaScript Files
 Filename | Functionality
