@@ -5,7 +5,7 @@ The notes of a sampled instrument are created from one or more sound samples (WA
 1) Create an instance of the `SampledInstrument` class. This will act as a container for storing the samples and some common parameters.
 
 ````javascript
-let myInstrument = new Synth.SampledInstrument();
+let myInstrument = new Synth.SampledInstrument(name);
 ````
 
 2) Add one or more samples to the instrument. Samples can be loaded over HTTP using AJAX, recorded using the user's microphone or uploaded from a file on the user's computer.
@@ -113,4 +113,6 @@ Parameter | Function
 `Synth.Param.INSTRUMENT` | Selects which instrument to use by referring to its instrument number plus one. (Value 0 is always reserved for a synthesized instrument.)
 `Synth.Param.OFFSET` | Allows sample playback starting from a position other than the beginning of the sample. In seconds.
 `Synth.Param.GATE` | Set to `Synth.Gate.TRIGGER` or `Synth.Gate.RETRIGGER` to start a sample playing once; `Synth.Gate.OPEN` or `Synth.Gate.REOPEN` to play the sample looped; `Synth.Gate.CLOSED` to stop looping; or `Synth.Gate.CUT` to stop playback immediately.
-`Synth.Param.ATTACK`, `Synth.Param.ATTACK_CURVE`, `Synth.Param.HOLD`, `Synth.Param.DECAY`, `Synth.Param.DECAY_SHAPE` `Synth.Param.SUSTAIN`, `Synth.Param.RELEASE`, `Synth.Param.RELEASE_SHAPE` | These parameters don't have any effect when using sampled sounds. The only AHDSR parameters which affect sampled sound playback are `Synth.Param.VELOCITY` and `Synth.Param.DURATION`.
+`Synth.Param.VELOCITY`, `Synth.Param.DURATION`, `Synth.Param.DETUNE` | These parameters affect both synthesized and sampled instruments.
+`Synth.Param.HOLD`, `Synth.Param.DECAY`, `Synth.Param.DECAY_SHAPE` `Synth.Param.SUSTAIN` | These parameters only affect sampled instruments when `Synth.Param.SAMPLE_DECAY` is set to 1.
+`Synth.Param.ATTACK`, `Synth.Param.ATTACK_CURVE`, `Synth.Param.RELEASE`, `Synth.Param.RELEASE_SHAPE` | These parameters don't have any effect on sampled sounds.
