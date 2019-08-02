@@ -3,7 +3,7 @@ An automation lets you configure a parameter so that it's value changes automati
 Automations are attached to instruments. You may wish to create a new instrument specifically to have somewhere to attach automations to.
 
 ````javascript
-myInstrument = new Synth.Instrument();
+myInstrument = new Synth.Instrument(name);
 system.instruments[n] = myInstrument;
 ````
 
