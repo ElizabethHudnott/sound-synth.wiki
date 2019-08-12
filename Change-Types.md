@@ -24,4 +24,3 @@ This describes a "change" that is not really a change at all but is actually an 
 # Combinations
 `Synth.ChangeType.DELTA` and `Synth.ChangeType.MULTIPLY` can be combined with `Synth.ChangeType.LINEAR` and `Synth.ChangeType.EXPONENTIAL`. For example, `Synth.ChangeType.DELTA + Synth.ChangeType.LINEAR`.
 
-When adding values together `Synth.ChangeType.DELTA` and `Synth.ChangeType.MULTIPLY` must come first.
