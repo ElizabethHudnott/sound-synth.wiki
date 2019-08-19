@@ -1,0 +1,23 @@
+# Find & Replace
+Finding and replacing parameter changes uses the JavaScript [iterator protocol](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Iterators_and_Generators).
+
+## Find
+
+````javascript
+search = phrase.find(param, minValue, maxValue, changeTypes, from, to, reverse)
+````
+
+Where `search` is an iterator, `param` is a parameter number (`Synth.Param.`*xxx*), `minValue` is the smallest value to search for and `maxValue` is the largest value to find. To find changes that set the parameter to one specific value make `minValue` and `maxValue` the same value. To search for all changes with values greater than or equal to some particular value set `maxValue` to `undefined`. To search for all changes with values less than or equal to some particular value set `minValue` to `undefined`. To search for all changes made to the parameter irrespective of the values it's changed to set both `minValue` and `maxValue` to `undefined`.
+
+`changeTypes` is a [`Set`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set) of [Change Types](Change-Types). You must specify which change types the search should match against. There are some predefined sets for denoting common groups of change types.
+
+Set of Change Types | Individual Change Types Contained Within this Set
+-|-
+`Synth.ChangeTypes.SET` | `Synth.ChangeType.SET`
+`Synth.ChangeTypes.NONE` | `Synth.ChangeType.NONE`
+`Synth.ChangeTypes.ABSOLUTE` | `Synth.ChangeType.SET`, `Synth.ChangeType.LINEAR`, `Synth.ChangeType.EXPONENTIAL`
+`Synth.ChangeTypes.DELTA` | `Synth.ChangeType.DELTA`, `Synth.ChangeType.DELTA + Synth.ChangeType.LINEAR`, `Synth.ChangeType.DELTA + Synth.ChangeType.EXPONENTIAL`
+`Synth.ChangeTypes.MULTIPLY` | `Synth.ChangeType.MULTIPLY`, `Synth.ChangeType.MULTIPLY + Synth.ChangeType.LINEAR`, `Synth.ChangeType.MULTIPLY + Synth.ChangeType.EXPONENTIAL`
+`Synth.ChangeTypes.ALL` | `Synth.ChangeType.SET`, `Synth.ChangeType.MARK`, `Synth.ChangeType.LINEAR`, `Synth.ChangeType.EXPONENTIAL`, `Synth.ChangeType.DELTA`, `Synth.ChangeType.DELTA + Synth.ChangeType.LINEAR`, `Synth.ChangeType.DELTA + Synth.ChangeType.EXPONENTIAL`, `Synth.ChangeType.MULTIPLY`, `Synth.ChangeType.MULTIPLY + Synth.ChangeType.LINEAR`, `Synth.ChangeType.MULTIPLY + Synth.ChangeType.EXPONENTIAL`
+
+The `from` and `to` parameters determine which block of rows within the phrase is searched. They can be omitted, in which case the entire phrase is searched. To row number denoted by `to` can be lower than the row number denoted by `from`. The search process will wrap around from the end of the phrase back to the beginning as needed.
