@@ -39,8 +39,12 @@ while (!result.done) {
 The directionality of the search can be changed mid-process if needed.
 
 ## Find All
-`findAll()` works similarly to `find()` except that it returns an array containing every result from anywhere within the phrase that matches the search criteria and you don't have to manage the iterator object yourself because it's all handled internally.
+`findAll()` works similarly to `find()` except that it returns an array containing every match from anywhere within the phrase that matches the search criteria and you don't have to manage the iterator object yourself because it's all handled internally.
 
 ````javascript
+// Results is an array of two element arrays.
 results = phrase.findAll(param, minValue, maxValue, changeTypes);
 ````
+
+## Replace
+The first stage of performing a Find & Replace is almost identical to performing a normal Find operation. However, the iterator's `next()` method takes a two element array as its parameter. The first element is a Boolean that determines whether or not to perform replacement for the previous search result and the second element determines whether or not to traverse in the reversed direction.
