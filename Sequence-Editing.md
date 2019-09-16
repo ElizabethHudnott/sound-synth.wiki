@@ -20,4 +20,27 @@ Set of Change Types | Individual Change Types Contained Within this Set
 `Synth.ChangeTypes.MULTIPLY` | `Synth.ChangeType.MULTIPLY`, `Synth.ChangeType.MULTIPLY + Synth.ChangeType.LINEAR`, `Synth.ChangeType.MULTIPLY + Synth.ChangeType.EXPONENTIAL`
 `Synth.ChangeTypes.ALL` | `Synth.ChangeType.SET`, `Synth.ChangeType.MARK`, `Synth.ChangeType.LINEAR`, `Synth.ChangeType.EXPONENTIAL`, `Synth.ChangeType.DELTA`, `Synth.ChangeType.DELTA + Synth.ChangeType.LINEAR`, `Synth.ChangeType.DELTA + Synth.ChangeType.EXPONENTIAL`, `Synth.ChangeType.MULTIPLY`, `Synth.ChangeType.MULTIPLY + Synth.ChangeType.LINEAR`, `Synth.ChangeType.MULTIPLY + Synth.ChangeType.EXPONENTIAL`
 
-The `from` and `to` parameters determine which block of rows within the phrase is searched. They can be omitted, in which case the entire phrase is searched. To row number denoted by `to` can be lower than the row number denoted by `from`. The search process will wrap around from the end of the phrase back to the beginning as needed.
+The `from` and `to` parameters determine which block of rows within the phrase is searched. They can be omitted, in which case the entire phrase is searched. The row number denoted by `to` can be lower than the row number denoted by `from`. The search process will wrap around from the end of the phrase back to the beginning as needed. Normally the row number will increase as the search proceeds (except for when the search wraps around). Setting `reverse` to `true` searches the rows in the opposite order.
+
+Once we have our iterator we can iterate over the search results.
+
+````javascript
+let result = search.next();
+while (!result.done) {
+  const rowNumber = result.value[0];
+  const change = result.value[1];
+
+  // Do something with the search result...
+
+  result = search.next(reverse);
+}
+````
+
+The directionality of the search can be changed mid-process if needed.
+
+## Find All
+`findAll()` works similarly to `find()` except that it returns an array containing every result from anywhere within the phrase that matches the search criteria and you don't have to manage the iterator object yourself because it's all handled internally.
+
+````javascript
+results = phrase.findAll(param, minValue, maxValue, changeTypes);
+````
