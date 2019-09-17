@@ -62,3 +62,17 @@ while (!result.done) {
 ````
 
 `replacement` is a single, fixed value that is used to replace all existing values between `minValue` and `maxValue`.
+
+### Multiple Replacements
+Going beyond `replaceValues()`, it's often useful to be able to search for a range of values and replace different values with a selection of alternative replacements. Various different mappings are supported between the original values and their replacements. Using any of these methods involves following the same essential protocol as I've demonstrated above for `replaceValues()`, just using a different method name and some different parameters in place of the `replacement` parameter used with `replaceValues()`.
+
+Method | Replacement Pattern
+-|-
+`replaceValues()` | Replaces with a fixed value
+`transposeValues()` | Adds or subtracts a fixed value from the original
+`multiplyValues()` | Multiplies the original values by a fixed value
+`quantizeValues()` | Rounds values
+`randomizeValues()` | Adds random values to the original values
+`mirrorValues()` | Flips values using their distance from a central value
+`swapValues()` | Replaces `value1` with `value2` and `value2` with `value1`
+`changeParameter()` | Alters the parameter change to affect a different parameter entirely
