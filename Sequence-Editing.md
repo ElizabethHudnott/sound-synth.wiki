@@ -4,7 +4,7 @@ Finding and replacing parameter changes uses the JavaScript [iterator protocol](
 ## Find
 
 ````javascript
-search = phrase.find(param, minValue, maxValue, changeTypes, from, to, reverse)
+search = phrase.find(param, minValue, maxValue, changeTypes, begin, from, to, reverse)
 ````
 
 Where `search` is an iterator, `param` is a parameter number (`Synth.Param.`*xxx*), `minValue` is the smallest value to search for and `maxValue` is the largest value to find. To find changes that set the parameter to one specific value make `minValue` and `maxValue` the same value. To search for all changes with values greater than or equal to some particular value set `maxValue` to `undefined`. To search for all changes with values less than or equal to some particular value set `minValue` to `undefined`. To search for all changes made to the parameter irrespective of the values it's changed to set both `minValue` and `maxValue` to `undefined`.
@@ -20,7 +20,7 @@ Set of Change Types | Individual Change Types Contained Within this Set
 `Synth.ChangeTypes.MULTIPLY` | `Synth.ChangeType.MULTIPLY`, `Synth.ChangeType.MULTIPLY + Synth.ChangeType.LINEAR`, `Synth.ChangeType.MULTIPLY + Synth.ChangeType.EXPONENTIAL`
 `Synth.ChangeTypes.ALL` | `Synth.ChangeType.SET`, `Synth.ChangeType.MARK`, `Synth.ChangeType.LINEAR`, `Synth.ChangeType.EXPONENTIAL`, `Synth.ChangeType.DELTA`, `Synth.ChangeType.DELTA + Synth.ChangeType.LINEAR`, `Synth.ChangeType.DELTA + Synth.ChangeType.EXPONENTIAL`, `Synth.ChangeType.MULTIPLY`, `Synth.ChangeType.MULTIPLY + Synth.ChangeType.LINEAR`, `Synth.ChangeType.MULTIPLY + Synth.ChangeType.EXPONENTIAL`
 
-The `from` and `to` parameters determine which block of rows within the phrase is searched. They can be omitted, in which case the entire phrase is searched. The row number denoted by `to` can be lower than the row number denoted by `from`. The search process will wrap around from the end of the phrase back to the beginning as needed. Normally the row number will increase as the search proceeds (except for when the search wraps around). Setting `reverse` to `true` searches the rows in the opposite order.
+The `from` and `to` parameters determine which block of rows within the phrase is searched. They can be omitted, in which case the entire phrase is searched. The row number denoted by `to` can be lower than the row number denoted by `from`. The search process will wrap around from the end of the phrase back to the beginning as needed. `begin` is the row number from which to begin searching. `begin` must refer to a row inside the range of rows denoted by `from` and `to`. Normally the current row number will increase as the search proceeds (except for when the search wraps around). Setting `reverse` to `true` searches the rows in the opposite order. The `reverse` parameter is optional.
 
 Once we have our iterator we can iterate over the search results.
 
@@ -39,7 +39,7 @@ while (!result.done) {
 The directionality of the search can be changed mid-process if needed.
 
 ## Find All
-`findAll()` works similarly to `find()` except that it returns an array containing every match from anywhere within the phrase that matches the search criteria and you don't have to manage the iterator object yourself because it's all handled internally.
+`findAll()` works in a similar way to `find()` except that it returns an array containing every match from anywhere within the phrase that matches the search criteria and you don't have to manage the iterator object yourself because it's all handled internally.
 
 ````javascript
 // Results is an array of two element arrays.
@@ -48,3 +48,17 @@ results = phrase.findAll(param, minValue, maxValue, changeTypes);
 
 ## Replace
 The first stage of performing a Find & Replace is almost identical to performing a normal Find operation. However, the iterator's `next()` method takes a two element array as its parameter. The first element is a Boolean that determines whether or not to perform replacement for the previous search result and the second element determines whether or not to traverse in the reversed direction.
+
+````javascript
+search = phrase.replaceValues(param, minValue, maxValue, changeTypes, replacement, begin, from, to, reverse);
+let result = search.next();
+while (!result.done) {
+  let doReplace = false;
+
+  /* Determine if we want to replace the current instance and set doReplace = true; if we do want to perform replacement... */
+
+  result = search.next([doReplace, reverse]);
+}
+````
+
+`replacement` is a single, fixed value that is used to replace all existing values between `minValue` and `maxValue`.
