@@ -76,3 +76,8 @@ Method | Replacement Pattern
 `mirrorValues()` | Flips values using their distance from a central value
 `swapValues()` | Replaces `value1` with `value2` and `value2` with `value1`
 `changeParameter()` | Alters the parameter change to affect a different parameter entirely
+
+# Copy and Paste Features
+Two types of data can be copied and pasted, "notes" and "commands" (or both). Broadly speaking, "Notes" includes the pitches, durations, velocities, etc. that is all of the parameter changes necessary to convey the essential primary melodic or harmonic information and "commands" includes everything else. The commands convey most of the timbre information, although switching to a different instrument is considered note information for historical reasons.
+
+There is no technical distinction between "notes" and "commands", both are simply parameter changes. The distinction is only that some parameter names are considered to contribute to the description of the notes and others are not and are instead collectively called "commands". The distinction is partly logical, partly intuitive, partly historical legacy and partly arbitrary.
