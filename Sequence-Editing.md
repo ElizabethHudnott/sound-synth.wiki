@@ -77,6 +77,13 @@ Method | Replacement Pattern
 `swapValues()` | Replaces `value1` with `value2` and `value2` with `value1`
 `changeParameter()` | Alters the parameter change to affect a different parameter entirely
 
+## Replace All
+A replace all operation is performed by first obtaining one of the same kinds of iterator as is used with the interactive replacement protocol and then passing the iterator to the `Sequencer.replaceAll()` method to complete all possible replacements without further interaction with the user.
+````javascript
+search = phrase.replaceValues(param, minValue, maxValue, changeTypes, replacement, begin, from, to);
+Sequencer.replaceAll(search);
+````
+
 # Copy and Paste Features
 Two types of data can be copied and pasted, "notes" and "commands" (or both). Broadly speaking, "Notes" includes the pitches, durations, velocities, etc. that is all of the parameter changes necessary to convey the essential primary melodic or harmonic information and "commands" includes everything else. The commands convey most of the timbre information, although switching to a different instrument is considered note information for historical reasons.
 
@@ -84,4 +91,11 @@ There is no technical distinction between "notes" and "commands", both are simpl
 
 Method | Functionality
 -|-
+`clearAll` | Removes all content from a block of rows, leaving empty rows
+`setLength()` | Shortens or lengthens a phrase by removing rows from or adding empty rows to the end of the phrase
+`insertEmpty()` | Inserts some new empty rows at a chosen row position
 `clone()` | Copies an entire phrase
+`copy()` | Copies a block of rows
+`insertAll()` | Adds additional rows to the phrase and pastes copied content into them (notes and commands)
+`fill()` | Copies a single parameter change and pastes it onto every *n*th row.
+`mergeAll()` | 
