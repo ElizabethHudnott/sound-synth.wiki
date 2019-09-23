@@ -91,11 +91,16 @@ There is no technical distinction between "notes" and "commands", both are simpl
 
 Method | Functionality
 -|-
-`clearAll` | Removes all content from a block of rows, leaving empty rows
+`clearAll()` | Removes all content from a block of rows, leaving empty rows
+`clearCommands()` | Removes all commands from a block, leaving the notes only
+`clearNotes()` | Removes notes from a block, leaving only commands
 `setLength()` | Shortens or lengthens a phrase by removing rows from or adding empty rows to the end of the phrase
 `insertEmpty()` | Inserts some new empty rows at a chosen row position
 `clone()` | Copies an entire phrase
 `copy()` | Copies a block of rows
 `insertAll()` | Adds additional rows to the phrase and pastes copied content into them (notes and commands)
+`insertCommands()` | Adds additional rows to the phrase and pastes copied content into them (commands only)
+`insertNotes()` | Adds additional rows to the phrase and pastes copied content into them (notes only)
+`insertEmpty()` | Adds additional rows to the phrase and leaves them empty (no notes or commands)
 `fill()` | Copies a single parameter change and pastes it onto every *n*th row.
-`mergeAll()` | 
+`mergeAll()` | Combines copied rows with a block of rows starting from the current cursor position (preserves both sets of changes as much as possible)
