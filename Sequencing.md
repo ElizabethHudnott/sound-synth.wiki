@@ -55,7 +55,7 @@ phraseA.play(system);
 A shorthand syntax can be used to notate short tunes in JavaScript a little more compactly. Phrase A could have been written as:
 
 ````javascript
-phraseA = Phrase.fromObject({
+phraseA = Sequencer.Phrase.fromObject({
   0: [Synth.Param.NOTES, [69], Synth.Param.GATE, Synth.Gate.TRIGGER],
   2: [Synth.Param.NOTES, [69], Synth.Param.GATE, Synth.Gate.TRIGGER],
   4: [Synth.Param.NOTES, [71], Synth.Param.GATE, Synth.Gate.TRIGGER],
@@ -111,7 +111,7 @@ pattern1.play(system, song);
 # Shorthand Pattern Syntax
 We could have created our pattern and inserted the phrases into it simultaneously.
 ````javascript
-pattern1 = Pattern.fromArgs(masterPhrase, phraseA, phraseA, -1);
+pattern1 = Sequencer.Pattern.fromArgs(masterPhrase, phraseA, phraseA, -1);
 ````
 Here we specify the phrases to place in each column and optionally follow each one with a starting offset.
 
