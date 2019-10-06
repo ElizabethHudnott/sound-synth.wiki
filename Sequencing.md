@@ -5,7 +5,7 @@ I'll start by configuring two channels in a way that'll be useful for our short 
 
 ````javascript
 system.set(Synth.Param.LINE_TIME, 8, 0, Synth.ChangeType.SET, -1);
-system.set(Synth.Param.WAVEFORM, Synth.Wave.CUSTOM + 0.5); // 50-50 mixture of custom and sawtooth waveforms
+system.set(Synth.Param.WAVEFORM, Synth.Wave.SAWTOOTH + 0.5); // 50-50 mixture of custom and sawtooth waveforms
 system.set(Synth.Param.WAVEFORM, Synth.Wave.TRIANGLE, 0, Synth.ChangeType.SET, 1); // Triangle wave on the 2nd channel
 ````
 
