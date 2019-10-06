@@ -4,7 +4,7 @@ This project is an attempt at doing some sound synthesis and sequencing in the b
 Some sources of inspiration:
 * The Commodore 64 SID chip
 * The original Sound Blaster card
-* Tracker programs on the Amiga and other platforms (ProTracker, Famitracker, Renoise...)
+* Tracker programs on the Amiga and other platforms (ProTracker, Famitracker, OpenMPT, Renoise...)
 * Ableton Analog (the structure but without the physics modelling)
 * Step sequencers and piano roll
 
