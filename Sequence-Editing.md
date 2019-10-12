@@ -87,7 +87,19 @@ Sequencer.replaceAll(search);
 # Copy and Paste Features
 Two types of data can be copied and pasted, "notes" and "commands" (or both). Broadly speaking, "Notes" includes the pitches, durations, velocities, etc. that is all of the parameter changes necessary to convey the essential primary melodic or harmonic information and "commands" includes everything else. The commands convey most of the timbre information, although switching to a different instrument is considered note information for historical reasons.
 
-There is no technical distinction between "notes" and "commands", both are simply parameter changes. The distinction is only that some parameter names are considered to contribute to the description of the notes and others are not and are instead collectively called "commands". The distinction is partly logical, partly intuitive, partly historical legacy and partly arbitrary.
+There is no technical distinction between "notes" and "commands". Both are simply parameter changes. The distinction is only that some parameter names are considered to contribute to the description of the notes and others are not and are instead collectively called "commands". The distinction is partly logical, partly intuitive, partly historical legacy and partly arbitrary.
+
+These parameters are the ones which are considered notes data by default.
+
+Category | Parameters
+-|-
+**Pitch** | `NOTES`, `FREQUENCY`, `CHORD_PATTERN`
+**Triggering** | `GATE`, `VELOCITY`
+**Timing** | `DURATION`
+**Instrument Selection** | `INSTRUMENT`
+**Phrases** | `PHRASE`, `PHRASE_OFFSET`, `PHRASE_TRANSPOSE`
+
+According to whatever you feel is appropriate for your application you may reclassify some parameters either to add more note parameters or to demote existing note parameters to command parameters. The object assigned to `Sequencer.noteParameters` is a JavaScript [Set](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set) object which can be edited.
 
 Method | Functionality
 -|-
